@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Xcode
+xcuserdata/
+DerivedData/
+build/
+*.xcuserstate
+
+# Python
+__pycache__/
+
+# 顯卡生圖的原始檔（選好的已經匯入 Assets.xcassets，隨時可以用 tools/gpu_art 重生）
+GPUAssets/

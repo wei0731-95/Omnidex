@@ -1,0 +1,2286 @@
+{
+ "InfoPlist.xcstrings": {
+  "CFBundleDisplayName": {
+   "en": "Omnidex",
+   "ja": "万物図鑑"
+  },
+  "CFBundleName": {
+   "en": "OmnidexWidget",
+   "ja": "OmnidexWidget"
+  },
+  "NSCameraUsageDescription": {
+   "en": "Take photos of things around you to awaken spirits.",
+   "ja": "身の回りの物を撮影して物霊を目覚めさせます"
+  },
+  "NSLocationWhenInUseUsageDescription": {
+   "en": "Records where each spirit was caught and checks the local weather.",
+   "ja": "物霊を捕まえた場所を記録し、その場所の天気を調べます"
+  }
+ },
+ "Localizable.xcstrings": {
+  "%@ · Lv %lld · 戰力 %lld": {
+   "en": "%1$@ · Lv %2$lld · Power %3$lld",
+   "ja": "%1$@ · Lv %2$lld · 戦力 %3$lld"
+  },
+  "%@ 升到 Lv %lld！": {
+   "en": "%1$@ reached Lv %2$lld!",
+   "ja": "%1$@がLv %2$lldになった！"
+  },
+  "%@ 挑戰了你的防守隊伍": {
+   "en": "%@ challenged your defense team",
+   "ja": "%@があなたの防衛チームに挑戦しました"
+  },
+  "%@ 送你一隻「%@」": {
+   "en": "%1$@ sent you “%2$@”",
+   "ja": "%1$@から「%2$@」が届きました"
+  },
+  "%@ 送的禮物": {
+   "en": "Gift from %@",
+   "ja": "%@からの贈り物"
+  },
+  "%@之怒": {
+   "en": "%@ Fury",
+   "ja": "%@の怒り"
+  },
+  "%@之擊": {
+   "en": "%@ Strike",
+   "ja": "%@の一撃"
+  },
+  "%@使用了「%@」！": {
+   "en": "%1$@ used %2$@!",
+   "ja": "%1$@の「%2$@」！"
+  },
+  "%@倒下了！": {
+   "en": "%@ is down!",
+   "ja": "%@は倒れた！"
+  },
+  "%@向你發起了挑戰！": {
+   "en": "%@ challenges you!",
+   "ja": "%@が勝負をしかけてきた！"
+  },
+  "%@回復了 %lld 點體力！": {
+   "en": "%1$@ recovered %2$lld HP!",
+   "ja": "%1$@のHPが%2$lld回復した！"
+  },
+  "%@技高一籌，你以 %lld : %lld 落敗。想想相剋，下次一定行！": {
+   "en": "%1$@ had the edge — you lost %2$lld : %3$lld. Think about matchups and you'll get it next time!",
+   "ja": "%1$@が一枚上手、%2$lld : %3$lldで敗北。相性を考えれば次はきっと勝てる！"
+  },
+  "%@派出了%@！": {
+   "en": "%1$@ sent out %2$@!",
+   "ja": "%1$@は%2$@を繰り出した！"
+  },
+  "%@物靈": {
+   "en": "%@ Spirit",
+   "ja": "%@の物霊"
+  },
+  "%@的「%@」": {
+   "en": "%1$@'s %2$@",
+   "ja": "%1$@の「%2$@」"
+  },
+  "%@的「%@」打出效果絕佳，重創了%@": {
+   "en": "%1$@'s %2$@ was super effective and slammed %3$@",
+   "ja": "%1$@の「%2$@」が効果抜群、%3$@に大ダメージ"
+  },
+  "%@！最後你以 %lld : %lld 擊敗了%@，漂亮的一戰。": {
+   "en": "%1$@! In the end you beat %4$@ %2$lld : %3$lld. Nice battle.",
+   "ja": "%1$@！最後は%2$lld : %3$lldで%4$@に勝利。見事な一戦でした。"
+  },
+  "%lld 個地點": {
+   "en": "%lld places",
+   "ja": "%lld か所"
+  },
+  "AI 模型下載中，稍後再試。": {
+   "en": "The AI model is downloading. Try again later.",
+   "ja": "AIモデルをダウンロード中です。しばらくしてからお試しください。"
+  },
+  "AI 目前無法使用，物靈會使用預設名稱。": {
+   "en": "AI isn't available right now, so spirits will get default names.",
+   "ja": "現在AIを利用できないため、物霊には標準の名前が付きます。"
+  },
+  "Apple Intelligence 連線中": {
+   "en": "Apple Intelligence connected",
+   "ja": "Apple Intelligence 接続中"
+  },
+  "Email 或密碼錯誤": {
+   "en": "Incorrect email or password",
+   "ja": "メールアドレスまたはパスワードが違います"
+  },
+  "Email 格式不正確": {
+   "en": "That email address isn't valid",
+   "ja": "メールアドレスの形式が正しくありません"
+  },
+  "Firebase 尚未啟用「電子郵件/密碼」登入": {
+   "en": "Email/Password sign-in isn't enabled in Firebase yet",
+   "ja": "Firebaseで「メール/パスワード」ログインが有効になっていません"
+  },
+  "HP": {
+   "en": "HP",
+   "ja": "HP"
+  },
+  "Lv %lld · %lld 勝 %lld 敗": {
+   "en": "Lv %1$lld · %2$lldW %3$lldL",
+   "ja": "Lv %1$lld · %2$lld勝 %3$lld敗"
+  },
+  "Lv %lld · 勝場 %lld": {
+   "en": "Lv %1$lld · %2$lld wins",
+   "ja": "Lv %1$lld · %2$lld勝"
+  },
+  "Lv %lld · 戰力 %lld": {
+   "en": "Lv %1$lld · Power %2$lld",
+   "ja": "Lv %1$lld · 戦力 %2$lld"
+  },
+  "NPC 對手": {
+   "en": "NPC Rivals",
+   "ja": "NPCライバル"
+  },
+  "vs %@": {
+   "en": "vs %@",
+   "ja": "vs %@"
+  },
+  "✦ 閃光 ✦ ": {
+   "en": "✦ Shiny ✦ ",
+   "ja": "✦ きらめき ✦ "
+  },
+  "「%@」已經可以進化了！到圖鑑長按它就能開始。": {
+   "en": "“%@” can evolve now! Long-press it in your Dex to begin.",
+   "ja": "「%@」が進化できるようになりました！図鑑で長押しして始めましょう。"
+  },
+  "「%@」進化成了": {
+   "en": "“%@” evolved into",
+   "ja": "「%@」が進化して"
+  },
+  "「%@」飛向 %@ 的圖鑑了": {
+   "en": "“%1$@” is on its way to %2$@'s Dex",
+   "ja": "「%1$@」が%2$@の図鑑へ飛び立ちました"
+  },
+  "一番激戰後，你以 %lld : %lld 擊敗了%@！": {
+   "en": "After a fierce fight, you beat %3$@ %1$lld : %2$lld!",
+   "ja": "激戦の末、%1$lld : %2$lldで%3$@に勝利！"
+  },
+  "一起來玩萬物圖鑑！我的好友碼是 %@": {
+   "en": "Play Omnidex with me! My friend code is %@",
+   "ja": "一緒に万物図鑑で遊ぼう！私のフレンドコードは %@"
+  },
+  "一鍵載入": {
+   "en": "Load",
+   "ja": "読み込む"
+  },
+  "上吧，%@！": {
+   "en": "Go, %@!",
+   "ja": "行け、%@！"
+  },
+  "上鎖防守": {
+   "en": "Set as Defense",
+   "ja": "防衛にセット"
+  },
+  "下一步": {
+   "en": "Next",
+   "ja": "次へ"
+  },
+  "下次開啟 App 時會再次出現": {
+   "en": "They'll show again next time you open the app",
+   "ja": "次回アプリを開いたときに再表示されます"
+  },
+  "下雨天去拍更容易出水屬性喔！": {
+   "en": "Water types show up more often on rainy days!",
+   "ja": "雨の日は水属性が出やすいよ！"
+  },
+  "不能加自己為好友": {
+   "en": "You can't add yourself as a friend",
+   "ja": "自分をフレンドに追加することはできません"
+  },
+  "不鏽鋼鍋靈": {
+   "en": "Steelpot",
+   "ja": "ステンレス鍋霊"
+  },
+  "中午 11 點到 2 點拍，光屬性比較容易出現！": {
+   "en": "Light types appear more often between 11 AM and 2 PM!",
+   "ja": "11時から14時に撮ると光属性が出やすいよ！"
+  },
+  "了不起！六種元素你都有了。": {
+   "en": "Amazing! You have all six elements.",
+   "ja": "すごい！6つの属性がすべて揃っています。"
+  },
+  "今天捕捉 %lld 隻物靈": {
+   "en": "Catch %lld spirits today",
+   "ja": "今日物霊を%lld体捕まえる"
+  },
+  "今天的任務全部完成了，明天 00:00 我會再出新題目！": {
+   "en": "All of today's quests are done! I'll post new ones at 00:00 tomorrow.",
+   "ja": "今日のクエストはすべてクリア！明日0:00に新しいお題を出すよ。"
+  },
+  "今天的任務怎麼解？": {
+   "en": "How do I clear today's quests?",
+   "ja": "今日のクエストはどう攻略する？"
+  },
+  "今日任務": {
+   "en": "Today's Quests",
+   "ja": "今日のクエスト"
+  },
+  "今日夥伴": {
+   "en": "Today's Partner",
+   "ja": "今日の相棒"
+  },
+  "以%@屬性攻擊": {
+   "en": "%@-type attack",
+   "ja": "%@属性の攻撃"
+  },
+  "任務完成！": {
+   "en": "Quest complete!",
+   "ja": "クエスト達成！"
+  },
+  "任務準備中……": {
+   "en": "Preparing quests…",
+   "ja": "クエストを準備中……"
+  },
+  "休息": {
+   "en": "Rest",
+   "ja": "休む"
+  },
+  "你們已經是好友了": {
+   "en": "You're already friends",
+   "ja": "すでにフレンドです"
+  },
+  "你好！我是萬物博士。在這個世界裡，每一樣東西都住著一隻「物靈」，只是你還沒發現牠們。": {
+   "en": "Hello! I'm Professor Omni. In this world, a “spirit” lives inside every single object — you just haven't spotted them yet.",
+   "ja": "こんにちは！万物博士です。この世界では、どんな物にも「物霊」が宿っているんだ。まだ君が気づいていないだけでね。"
+  },
+  "你的圖鑑還是空的！先按下方金色的相機鈕，拍下身邊任何東西吧。拖鞋、馬克杯都行，深夜拍更容易出稀有喔！": {
+   "en": "Your Dex is still empty! Tap the gold camera button below and snap anything nearby — slippers, mugs, anything. Late at night you're more likely to find rare ones!",
+   "ja": "図鑑はまだ空っぽだ！下の金色のカメラボタンで身の回りの物を撮ってみよう。スリッパでもマグカップでもOK。深夜はレアが出やすいよ！"
+  },
+  "你的圖鑑還缺「%@」屬性。": {
+   "en": "Your Dex is still missing %@ types.",
+   "ja": "図鑑にはまだ「%@」属性がいません。"
+  },
+  "你贏了！": {
+   "en": "You won!",
+   "ja": "勝利！"
+  },
+  "你輸了……": {
+   "en": "You lost…",
+   "ja": "負けてしまった……"
+  },
+  "你離線時好友也能來挑戰。": {
+   "en": "Friends can challenge it even while you're offline.",
+   "ja": "オフラインの間もフレンドが挑戦できます。"
+  },
+  "來自 %@ 的禮物": {
+   "en": "A gift from %@",
+   "ja": "%@からの贈り物"
+  },
+  "傘傘雨童": {
+   "en": "Brollykin",
+   "ja": "カサカサあめっこ"
+  },
+  "傘骨突刺": {
+   "en": "Rib Thrust",
+   "ja": "傘骨突き"
+  },
+  "傳說": {
+   "en": "Legendary",
+   "ja": "レジェンド"
+  },
+  "傳說降臨！！": {
+   "en": "A Legendary appears!!",
+   "ja": "レジェンド降臨！！"
+  },
+  "儲存": {
+   "en": "Save",
+   "ja": "保存"
+  },
+  "元素相剋是一個循環：火剋風、風剋雷、雷剋水、水剋火，光和暗互剋，命中剋制對象傷害 ×1.5。另外每種材質都有一個弱點元素，例如金屬怕雷、電子怕水，打中再 ×1.25！": {
+   "en": "Elements form a cycle: Fire beats Wind, Wind beats Thunder, Thunder beats Water, Water beats Fire, and Light and Dark beat each other. Hitting a weakness deals ×1.5 damage. Each material also has a weak element — Metal fears Thunder, Electronics fear Water — for another ×1.25!",
+   "ja": "属性の相性は循環しているよ。火は風に、風は雷に、雷は水に、水は火に強く、光と闇はお互いに強い。弱点を突くとダメージ×1.5。さらに素材ごとに弱点属性があって、金属は雷、電子は水に弱い。当たればさらに×1.25！"
+  },
+  "先去捕捉物靈，才能組隊對戰喔！": {
+   "en": "Catch some spirits first, then you can form a team and battle!",
+   "ja": "まずは物霊を捕まえよう。そうすればチームを組んでバトルできるよ！"
+  },
+  "先用離線模式試玩": {
+   "en": "Try Offline First",
+   "ja": "まずはオフラインで遊ぶ"
+  },
+  "先輸入 Email，再按忘記密碼": {
+   "en": "Enter your email first, then tap Forgot Password",
+   "ja": "先にメールアドレスを入力してから「パスワードを忘れた」をタップしてください"
+  },
+  "光": {
+   "en": "Light",
+   "ja": "光"
+  },
+  "光合作用": {
+   "en": "Photosynthesis",
+   "ja": "光合成"
+  },
+  "全糖補給": {
+   "en": "Full Sugar",
+   "ja": "甘さMAX補給"
+  },
+  "全部": {
+   "en": "All",
+   "ja": "すべて"
+  },
+  "共 %lld 隻": {
+   "en": "%lld total",
+   "ja": "全%lld体"
+  },
+  "典藏書魔": {
+   "en": "Grimtome",
+   "ja": "蔵書魔"
+  },
+  "再來一杯，恢復 HP": {
+   "en": "One more cup — restores HP",
+   "ja": "おかわりでHP回復"
+  },
+  "再戰一次": {
+   "en": "Rematch",
+   "ja": "もう一度戦う"
+  },
+  "再拍一次": {
+   "en": "Retake",
+   "ja": "撮り直す"
+  },
+  "再拍一隻": {
+   "en": "Catch Another",
+   "ja": "もう1体撮る"
+  },
+  "出戰和防守都用這三隻": {
+   "en": "These three fight in battles and on defense",
+   "ja": "バトルと防衛はこの3体で"
+  },
+  "出戰物靈": {
+   "en": "Battle Spirits",
+   "ja": "出撃する物霊"
+  },
+  "到圖鑑看看吧！": {
+   "en": "Go check your Dex!",
+   "ja": "図鑑を見てみよう！"
+  },
+  "前往登入": {
+   "en": "Go to Sign In",
+   "ja": "ログインへ"
+  },
+  "剪刀": {
+   "en": "Scissors",
+   "ja": "はさみ"
+  },
+  "剪刀物靈": {
+   "en": "Scissors Spirit",
+   "ja": "はさみの物霊"
+  },
+  "加入": {
+   "en": "Add",
+   "ja": "追加"
+  },
+  "加顆滷蛋": {
+   "en": "Add an Egg",
+   "ja": "煮卵トッピング"
+  },
+  "勝": {
+   "en": "W",
+   "ja": "勝"
+  },
+  "勝利！": {
+   "en": "Victory!",
+   "ja": "勝利！"
+  },
+  "勝場": {
+   "en": "Wins",
+   "ja": "勝利数"
+  },
+  "勝率 %lld%%": {
+   "en": "%lld%% win rate",
+   "ja": "勝率 %lld%%"
+  },
+  "匯聚星光一擊": {
+   "en": "A strike of gathered starlight",
+   "ja": "星の光を集めた一撃"
+  },
+  "午安，%@！身邊的東西都在等你喚醒喔。": {
+   "en": "Good afternoon, %@! The things around you are waiting to be awakened.",
+   "ja": "こんにちは、%@！身の回りの物たちが目覚めを待っているよ。"
+  },
+  "博": {
+   "en": "P",
+   "ja": "博"
+  },
+  "博士": {
+   "en": "Professor",
+   "ja": "博士"
+  },
+  "博士書房最深處的古書，記載著所有物靈的來歷。翻開它的人會聽見遠古的低語。": {
+   "en": "An ancient book from the deepest shelf of the Professor's study, recording the origins of every spirit. Whoever opens it hears whispers from long ago.",
+   "ja": "博士の書斎の一番奥にある古書。すべての物霊の由来が記されている。開いた者は太古のささやきを聞くという。"
+  },
+  "博士會真的去查你的圖鑑，例如「我還缺哪些屬性？」": {
+   "en": "The Professor actually looks through your Dex — try “Which elements am I missing?”",
+   "ja": "博士は本当に図鑑を調べてくれるよ。たとえば「足りない属性は？」"
+  },
+  "博士正在寫戰報": {
+   "en": "The Professor is writing the battle report",
+   "ja": "博士がバトルレポートを書いています"
+  },
+  "博士隨身的懷錶，滴答聲能讓對手的時間慢半拍。錶面藏著雷電的齒輪。": {
+   "en": "The Professor's trusty pocket watch. Its ticking slows opponents down half a beat, and thunder-charged gears hide behind its face.",
+   "ja": "博士愛用の懐中時計。チクタクという音で相手の時間を半拍遅らせる。文字盤の裏には雷の歯車が隠れている。"
+  },
+  "卡片背面記錄了它原本的樣子、捕獲時間、地點與天氣。": {
+   "en": "The back of the card shows what it originally looked like, plus when, where, and in what weather it was caught.",
+   "ja": "カードの裏には元の姿、捕まえた日時・場所・天気が記録されています。"
+  },
+  "反射刺眼光芒": {
+   "en": "Reflects a blinding glare",
+   "ja": "まぶしい光を反射する"
+  },
+  "取消": {
+   "en": "Cancel",
+   "ja": "キャンセル"
+  },
+  "古書": {
+   "en": "Old Book",
+   "ja": "古書"
+  },
+  "古書物靈": {
+   "en": "Old Book Spirit",
+   "ja": "古書の物霊"
+  },
+  "另外「%@ × %@」組合也還沒出現，": {
+   "en": "Also, you haven't found a %1$@ × %2$@ combo yet. ",
+   "ja": "それと「%1$@ × %2$@」の組み合わせもまだいないね。"
+  },
+  "只會刪掉示範用的物靈和戰報，你自己捕捉的不受影響。": {
+   "en": "Only demo spirits and battle reports are deleted. Spirits you caught yourself are kept.",
+   "ja": "削除されるのはデモ用の物霊とバトルレポートだけ。自分で捕まえた物霊はそのまま残ります。"
+  },
+  "可進化": {
+   "en": "Can Evolve",
+   "ja": "進化可"
+  },
+  "史詩": {
+   "en": "Epic",
+   "ja": "エピック"
+  },
+  "史詩級物靈現身！": {
+   "en": "An Epic spirit appears!",
+   "ja": "エピック級の物霊が出現！"
+  },
+  "各 +%lld EXP": {
+   "en": "+%lld EXP each",
+   "ja": "各 +%lld EXP"
+  },
+  "同一類物品捕捉 3 隻就能進化：選一隻當主體，吸收另外兩隻。多拍幾次同樣的東西吧！": {
+   "en": "Catch 3 spirits from the same kind of object to evolve: pick one as the base and it absorbs the other two. Snap the same things a few more times!",
+   "ja": "同じ種類の物を3体捕まえると進化できるよ。1体を主役に選んで、残りの2体を吸収させるんだ。同じ物を何度か撮ってみよう！"
+  },
+  "吸收 2 隻同樣來自「%@」的物靈，就能進化成更強的型態。": {
+   "en": "Absorb 2 more spirits from “%@” to evolve into a stronger form.",
+   "ja": "同じ「%@」から生まれた物霊を2体吸収すると、より強い姿に進化します。"
+  },
+  "吸收了同伴的力量，%@的%@屬性之力更加濃烈，連身形都變得更威風了。": {
+   "en": "Having absorbed its companions' power, %1$@'s %2$@ energy has grown stronger, and it looks more impressive than ever.",
+   "ja": "仲間の力を吸収し、%1$@の%2$@属性の力がいっそう濃くなった。姿もさらに堂々としている。"
+  },
+  "哈哈，好問題！我目前在離線模式，能幫你查「還缺哪些屬性」「最強的物靈」「今天的任務」「哪隻可以進化」，或解說「相剋怎麼算」。": {
+   "en": "Ha, good question! I'm in offline mode right now, so I can help with “Which elements am I missing?”, “Who's my strongest spirit?”, “Today's quests”, and “Which can evolve?”, or explain “How do matchups work?”",
+   "ja": "はは、いい質問だ！今はオフラインモードなので、「足りない属性」「一番強い物霊」「今日のクエスト」「進化できるのは？」を調べたり、「相性の仕組み」を説明したりできるよ。"
+  },
+  "哪隻可以進化？": {
+   "en": "Which can evolve?",
+   "ja": "進化できるのは？"
+  },
+  "哲": {
+   "en": "Z",
+   "ja": "哲"
+  },
+  "唔……讓我仔細瞧瞧這是什麼……": {
+   "en": "Hmm… let me take a closer look at what this is…",
+   "ja": "うーむ……これが何なのか、よく見てみよう……"
+  },
+  "問博士任何問題": {
+   "en": "Ask the Professor anything",
+   "ja": "博士に何でも聞いてみよう"
+  },
+  "問博士任何問題…": {
+   "en": "Ask the Professor anything…",
+   "ja": "博士に何でも聞いてみよう…"
+  },
+  "問問博士": {
+   "en": "Ask the Professor",
+   "ja": "博士に聞く"
+  },
+  "啪嗒連擊": {
+   "en": "Flap Combo",
+   "ja": "パタパタ連打"
+  },
+  "啪嗒鞋靈": {
+   "en": "Flipflap",
+   "ja": "パタスリッパ"
+  },
+  "喚醒了一隻物靈！": {
+   "en": "You awakened a spirit!",
+   "ja": "物霊が目覚めた！"
+  },
+  "喚醒物靈": {
+   "en": "Awaken",
+   "ja": "物霊を目覚めさせる"
+  },
+  "嗯…這股氣息，不簡單！": {
+   "en": "Hmm… this aura is something special!",
+   "ja": "むむ…この気配、ただものじゃない！"
+  },
+  "嘗試太多次了，請稍後再試": {
+   "en": "Too many attempts. Please try again later.",
+   "ja": "試行回数が多すぎます。しばらくしてから再度お試しください"
+  },
+  "噴出冰涼水柱": {
+   "en": "Sprays a cool jet of water",
+   "ja": "冷たい水流を噴き出す"
+  },
+  "噴出滾燙蒸氣": {
+   "en": "Blasts scalding steam",
+   "ja": "熱い蒸気を噴き出す"
+  },
+  "回家之路": {
+   "en": "Way Home",
+   "ja": "帰り道"
+  },
+  "回復": {
+   "en": "Heal",
+   "ja": "回復"
+  },
+  "回復 30%% 體力 · 剩 %lld 次": {
+   "en": "Restore 30%% HP · %lld left",
+   "ja": "HPを30%%回復 · 残り%lld回"
+  },
+  "回復技能": {
+   "en": "Healing move",
+   "ja": "回復技"
+  },
+  "回收再生": {
+   "en": "Recycle",
+   "ja": "リサイクル"
+  },
+  "圖書館 2F": {
+   "en": "Library 2F",
+   "ja": "図書館 2F"
+  },
+  "圖鑑": {
+   "en": "Dex",
+   "ja": "図鑑"
+  },
+  "圖鑑分析": {
+   "en": "Dex Insights",
+   "ja": "図鑑分析"
+  },
+  "圖鑑還是空的": {
+   "en": "Your Dex is empty",
+   "ja": "図鑑はまだ空っぽ"
+  },
+  "在廚房服役二十年的老鍋，身經百戰、刀槍不入，唯一害怕的是打雷。": {
+   "en": "A pot that served in the kitchen for twenty years — battle-hardened and practically indestructible. The only thing it fears is thunder.",
+   "ja": "台所で20年働いてきた古い鍋。百戦錬磨で刃も通さないが、唯一の弱点は雷。"
+  },
+  "在新地點捕捉一隻物靈": {
+   "en": "Catch a spirit somewhere new",
+   "ja": "新しい場所で物霊を捕まえる"
+  },
+  "均衡": {
+   "en": "Balanced",
+   "ja": "バランス型"
+  },
+  "培養、對戰、交換": {
+   "en": "Train, Battle, Trade",
+   "ja": "育てて、戦って、交換しよう"
+  },
+  "塑": {
+   "en": "Plas",
+   "ja": "塑"
+  },
+  "塑膠": {
+   "en": "Plastic",
+   "ja": "プラスチック"
+  },
+  "多雲": {
+   "en": "Cloudy",
+   "ja": "くもり"
+  },
+  "夜行收藏家": {
+   "en": "Night Collector",
+   "ja": "夜行コレクター"
+  },
+  "太棒了！": {
+   "en": "Awesome!",
+   "ja": "やったね！"
+  },
+  "好友": {
+   "en": "Friends",
+   "ja": "フレンド"
+  },
+  "好友收到後會出現在他的圖鑑裡": {
+   "en": "It will appear in your friend's Dex once they receive it",
+   "ja": "受け取るとフレンドの図鑑に登録されます"
+  },
+  "好友的圖鑑": {
+   "en": "Friend's Dex",
+   "ja": "フレンドの図鑑"
+  },
+  "好友碼": {
+   "en": "Friend Code",
+   "ja": "フレンドコード"
+  },
+  "威力 %lld": {
+   "en": "Power %lld",
+   "ja": "威力 %lld"
+  },
+  "子晴": {
+   "en": "Ching",
+   "ja": "ズーチン"
+  },
+  "子晴的珍奶啵啵在深夜氣場加持下連續兩次黑珍珠月蝕，你以 1 : 3 惜敗。下次記得帶光屬性！": {
+   "en": "Ching's Bobaboba, boosted by the late-night aura, landed Black Pearl Eclipse twice in a row, and you lost 1 : 3. Bring a Light type next time!",
+   "ja": "ズーチンのタピオカポポが深夜のオーラで黒真珠の月蝕を2連発、1 : 3で惜敗。次は光属性を連れていこう！"
+  },
+  "字體與套件": {
+   "en": "Fonts & Packages",
+   "ja": "フォントとパッケージ"
+  },
+  "學餐": {
+   "en": "Cafeteria",
+   "ja": "学食"
+  },
+  "完成": {
+   "en": "Done",
+   "ja": "完了"
+  },
+  "完成每日任務、和朋友交換卡片、組隊對戰，讓你的物靈越來越強。準備好開始冒險了嗎？": {
+   "en": "Clear daily quests, trade cards with friends, and battle as a team to make your spirits stronger. Ready to start your adventure?",
+   "ja": "デイリークエストをこなし、フレンドとカードを交換し、チームでバトルして物霊を強くしよう。冒険を始める準備はいい？"
+  },
+  "宿舍 3F": {
+   "en": "Dorm 3F",
+   "ja": "寮 3F"
+  },
+  "密碼至少要 6 個字元": {
+   "en": "Password must be at least 6 characters",
+   "ja": "パスワードは6文字以上にしてください"
+  },
+  "密碼（至少 6 個字元）": {
+   "en": "Password (at least 6 characters)",
+   "ja": "パスワード（6文字以上）"
+  },
+  "寫滿期末筆記的筆記本，熬夜的熱情化成紙頁邊緣的火光。翻頁時會飄出小小的火星。": {
+   "en": "A notebook packed with finals notes. All those late-night study sessions turned into flames along its page edges, and little sparks drift out when it turns a page.",
+   "ja": "期末試験の要点でびっしりのノート。徹夜の情熱がページの縁で炎になり、めくるたびに小さな火の粉が舞う。"
+  },
+  "寶特瓶": {
+   "en": "Plastic Bottle",
+   "ja": "ペットボトル"
+  },
+  "寶特瓶仔": {
+   "en": "Bottlet",
+   "ja": "ペットボトルン"
+  },
+  "寶特瓶物靈": {
+   "en": "Plastic Bottle Spirit",
+   "ja": "ペットボトルの物霊"
+  },
+  "射出漆黑珍珠": {
+   "en": "Fires jet-black pearls",
+   "ja": "漆黒の真珠を撃ち出す"
+  },
+  "射出銳利的葉子": {
+   "en": "Shoots razor-sharp leaves",
+   "ja": "鋭い葉を飛ばす"
+  },
+  "專案裡缺少 GoogleService-Info.plist，暫時無法登入。可以先用離線模式體驗所有單機功能。": {
+   "en": "GoogleService-Info.plist is missing from the project, so sign-in isn't available yet. You can try every single-player feature in offline mode.",
+   "ja": "プロジェクトに GoogleService-Info.plist がないため、現在ログインできません。オフラインモードでひとりで遊べる機能はすべて体験できます。"
+  },
+  "對戰": {
+   "en": "Battle",
+   "ja": "バトル"
+  },
+  "對戰、完成任務都能讓物靈獲得經驗值。": {
+   "en": "Spirits earn EXP from battles and quests.",
+   "ja": "バトルやクエストで物霊は経験値を獲得します。"
+  },
+  "對手": {
+   "en": "Opponent",
+   "ja": "相手"
+  },
+  "對手的%@使用了「%@」！": {
+   "en": "The opponent's %1$@ used %2$@!",
+   "ja": "相手の%1$@の「%2$@」！"
+  },
+  "對方的圖鑑還是空的": {
+   "en": "Their Dex is still empty",
+   "ja": "相手の図鑑はまだ空っぽです"
+  },
+  "小火慢燉": {
+   "en": "Slow Simmer",
+   "ja": "弱火でコトコト"
+  },
+  "小魚": {
+   "en": "Yu",
+   "ja": "シャオユー"
+  },
+  "尚未設定 Firebase（缺少 GoogleService-Info.plist）": {
+   "en": "Firebase isn't set up (GoogleService-Info.plist is missing)",
+   "ja": "Firebase が未設定です（GoogleService-Info.plist がありません）"
+  },
+  "尚無隊伍": {
+   "en": "No team yet",
+   "ja": "チーム未編成"
+  },
+  "展開": {
+   "en": "Expand",
+   "ja": "拡大"
+  },
+  "屬性分布": {
+   "en": "Elements",
+   "ja": "属性分布"
+  },
+  "工具間": {
+   "en": "Tool Room",
+   "ja": "道具部屋"
+  },
+  "已收集": {
+   "en": "Collected",
+   "ja": "収集済み"
+  },
+  "已查詢你的圖鑑（%lld 隻）": {
+   "en": "Checked your Dex (%lld spirits)",
+   "ja": "図鑑を確認しました（%lld体）"
+  },
+  "已經是最終型態了！": {
+   "en": "It's already in its final form!",
+   "ja": "すでに最終形態です！"
+  },
+  "已複製": {
+   "en": "Copied",
+   "ja": "コピーしました"
+  },
+  "已送出": {
+   "en": "Sent",
+   "ja": "送信しました"
+  },
+  "布": {
+   "en": "Fab",
+   "ja": "布"
+  },
+  "布織": {
+   "en": "Fabric",
+   "ja": "布"
+  },
+  "布織品容易帶出風屬性，拖鞋、毛巾都是好目標！": {
+   "en": "Fabric items tend to bring out Wind types — slippers and towels are great targets!",
+   "ja": "布製品は風属性が出やすいよ。スリッパやタオルが狙い目！"
+  },
+  "帳號": {
+   "en": "Account",
+   "ja": "アカウント"
+  },
+  "帶電鑰齒刺擊": {
+   "en": "A charged key-tooth stab",
+   "ja": "帯電したカギの歯で突き刺す"
+  },
+  "廚房研究家": {
+   "en": "Kitchen Researcher",
+   "ja": "キッチン研究家"
+  },
+  "建立帳號": {
+   "en": "Create Account",
+   "ja": "アカウント作成"
+  },
+  "彈出瓶蓋攻擊": {
+   "en": "Launches its bottle cap",
+   "ja": "キャップを弾き飛ばして攻撃"
+  },
+  "從「%@」中甦醒的物靈，身上帶著淡淡的%@屬性氣息。博士還在研究它的習性。": {
+   "en": "A spirit awakened from “%1$@,” carrying a faint trace of %2$@ energy. The Professor is still studying its habits.",
+   "ja": "「%1$@」から目覚めた物霊。かすかに%2$@属性の気配をまとっている。博士はまだその習性を研究中だ。"
+  },
+  "從影子裡剪下一刀": {
+   "en": "Snips a cut out of the shadows",
+   "ja": "影の中から一太刀切り取る"
+  },
+  "從相簿選一張物品的照片": {
+   "en": "Choose a photo of an object from your library",
+   "ja": "写真ライブラリから物の写真を選ぶ"
+  },
+  "忘記密碼？": {
+   "en": "Forgot password?",
+   "ja": "パスワードを忘れた？"
+  },
+  "恢復 HP": {
+   "en": "Restores HP",
+   "ja": "HPを回復"
+  },
+  "恢復少量 HP": {
+   "en": "Restores a little HP",
+   "ja": "HPを少し回復"
+  },
+  "想起回家的路，恢復 HP": {
+   "en": "Remembers the way home, restoring HP",
+   "ja": "帰り道を思い出してHP回復"
+  },
+  "感受到靈氣了！正在推算屬性與稀有度……": {
+   "en": "I sense its aura! Working out its element and rarity…",
+   "ja": "霊気を感じる！属性とレア度を算出中……"
+  },
+  "慢慢恢復 HP": {
+   "en": "Slowly restores HP",
+   "ja": "ゆっくりHP回復"
+  },
+  "懷錶": {
+   "en": "Pocket Watch",
+   "ja": "懐中時計"
+  },
+  "懷錶時守": {
+   "en": "Tickwarden",
+   "ja": "トケイモリ"
+  },
+  "懷錶物靈": {
+   "en": "Pocket Watch Spirit",
+   "ja": "懐中時計の物霊"
+  },
+  "成為好友了！": {
+   "en": "You're now friends!",
+   "ja": "フレンドになりました！"
+  },
+  "成長": {
+   "en": "Growth",
+   "ja": "成長"
+  },
+  "我方": {
+   "en": "You",
+   "ja": "味方"
+  },
+  "我最強的物靈是誰？": {
+   "en": "Who's my strongest spirit?",
+   "ja": "一番強い物霊は？"
+  },
+  "我的": {
+   "en": "Me",
+   "ja": "マイページ"
+  },
+  "我的圖鑑": {
+   "en": "My Dex",
+   "ja": "マイ図鑑"
+  },
+  "我的隊伍": {
+   "en": "My Team",
+   "ja": "マイチーム"
+  },
+  "我還缺哪些屬性？": {
+   "en": "Which elements am I missing?",
+   "ja": "足りない属性は？"
+  },
+  "戰力": {
+   "en": "Power",
+   "ja": "戦力"
+  },
+  "打中材質弱點！": {
+   "en": "Hit a material weakness!",
+   "ja": "素材の弱点を突いた！"
+  },
+  "打出 %lld 次「效果絕佳」": {
+   "en": "Land %lld super-effective hits",
+   "ja": "「効果抜群」を%lld回出す"
+  },
+  "打開設定": {
+   "en": "Open Settings",
+   "ja": "設定を開く"
+  },
+  "找一隻%@屬性的%@物靈": {
+   "en": "Find a %1$@-type %2$@ spirit",
+   "ja": "%1$@属性の%2$@の物霊を探す"
+  },
+  "找不到這個好友碼": {
+   "en": "That friend code wasn't found",
+   "ja": "このフレンドコードは見つかりません"
+  },
+  "技能": {
+   "en": "Moves",
+   "ja": "技"
+  },
+  "把物品放進框框裡": {
+   "en": "Fit the object inside the frame",
+   "ja": "物を枠の中に入れてね"
+  },
+  "把耳罩當成翅膀的夜行物靈。聽得見三條街外的鬧鐘，總在主人睡著後偷偷把音量調小。": {
+   "en": "A nocturnal spirit that uses its ear cups as wings. It can hear an alarm clock three streets away and always turns the volume down after its owner falls asleep.",
+   "ja": "イヤーカップを翼にした夜行性の物霊。3本先の通りの目覚ましも聞き分け、持ち主が眠るとこっそり音量を下げてくれる。"
+  },
+  "折射光線攻擊": {
+   "en": "Attacks with refracted light",
+   "ja": "屈折した光で攻撃"
+  },
+  "拍下你的第一隻物靈": {
+   "en": "Catch your first spirit",
+   "ja": "最初の物霊を撮ろう"
+  },
+  "拍下來，喚醒牠": {
+   "en": "Snap it to wake it",
+   "ja": "撮って、目覚めさせよう"
+  },
+  "拖鞋": {
+   "en": "Slipper",
+   "ja": "スリッパ"
+  },
+  "拖鞋、馬克杯、路邊的盆栽都可以。深夜或第一次去的地方，更容易遇到稀有物靈！": {
+   "en": "Slippers, mugs, a potted plant by the road — anything works. Late at night or in places you've never been, rare spirits are more likely!",
+   "ja": "スリッパ、マグカップ、道端の鉢植え、なんでもOK。深夜や初めて行く場所ではレアな物霊に出会いやすいよ！"
+  },
+  "拖鞋物靈": {
+   "en": "Slipper Spirit",
+   "ja": "スリッパの物霊"
+  },
+  "拿起相機拍下身邊的東西——拖鞋、馬克杯、路邊的盆栽。我會替牠鑑定屬性與稀有度，深夜和雨天還有加成喔！": {
+   "en": "Grab your camera and snap the things around you — slippers, mugs, a potted plant by the road. I'll appraise each one's element and rarity, and there are bonuses late at night and on rainy days!",
+   "ja": "カメラで身の回りの物を撮ってみよう。スリッパ、マグカップ、道端の鉢植え。私が属性とレア度を鑑定するよ。深夜や雨の日にはボーナスもある！"
+  },
+  "按下方金色相機，拍下身邊的任何東西，喚醒你的第一隻物靈。": {
+   "en": "Tap the gold camera below and snap anything around you to awaken your first spirit.",
+   "ja": "下の金色のカメラで身の回りの物を撮って、最初の物霊を目覚めさせよう。"
+  },
+  "挑戰": {
+   "en": "Challenge",
+   "ja": "挑戦"
+  },
+  "挑戰好友": {
+   "en": "Challenge Friends",
+   "ja": "フレンドに挑戦"
+  },
+  "捕捉": {
+   "en": "Catch",
+   "ja": "捕まえる"
+  },
+  "捕捉一隻%@屬性的物靈": {
+   "en": "Catch a %@-type spirit",
+   "ja": "%@属性の物霊を捕まえる"
+  },
+  "捕捉一隻稀有以上的物靈": {
+   "en": "Catch a Rare or better spirit",
+   "ja": "レア以上の物霊を捕まえる"
+  },
+  "捕捉時開啟定位，就會在這裡留下足跡": {
+   "en": "Turn on location when catching to leave footprints here",
+   "ja": "捕まえるときに位置情報をオンにすると、ここに足跡が残ります"
+  },
+  "捕捉物靈": {
+   "en": "Catch a Spirit",
+   "ja": "物霊を捕まえる"
+  },
+  "捕獲地圖": {
+   "en": "Catch Map",
+   "ja": "捕獲マップ"
+  },
+  "捲起千頁紙片": {
+   "en": "Whips up a thousand pages",
+   "ja": "千枚のページを巻き上げる"
+  },
+  "捲起旋風高速衝撞": {
+   "en": "Rams at high speed in a whirlwind",
+   "ja": "旋風をまとって高速で体当たり"
+  },
+  "捲起香濃滷汁": {
+   "en": "Swirls up rich braising sauce",
+   "ja": "濃厚な煮汁を巻き上げる"
+  },
+  "捷運公館站": {
+   "en": "MRT Gongguan Station",
+   "ja": "MRT公館駅"
+  },
+  "排序": {
+   "en": "Sort",
+   "ja": "並べ替え"
+  },
+  "掛在包包上的鑰匙，每次碰撞都會擦出電光。自稱能打開任何一扇門。": {
+   "en": "A key hanging from a bag that throws sparks every time it clinks. It claims it can open any door.",
+   "ja": "カバンにぶら下がったカギ。ぶつかるたびに火花を散らす。どんな扉でも開けられると自称している。"
+  },
+  "提示已重設": {
+   "en": "Tips reset",
+   "ja": "ヒントをリセットしました"
+  },
+  "撕下紙頁當飛刀": {
+   "en": "Tears out pages to throw like knives",
+   "ja": "ページを破って手裏剣にする"
+  },
+  "收傘直刺": {
+   "en": "Closed-Umbrella Lunge",
+   "ja": "閉じ傘突き"
+  },
+  "收入圖鑑": {
+   "en": "Add to Dex",
+   "ja": "図鑑に登録"
+  },
+  "收到禮物！": {
+   "en": "Gift received!",
+   "ja": "贈り物が届いた！"
+  },
+  "收起離線模式": {
+   "en": "Hide Offline Mode",
+   "ja": "オフラインモードを閉じる"
+  },
+  "攻擊": {
+   "en": "Attack",
+   "ja": "攻撃"
+  },
+  "放大音量化為雷擊": {
+   "en": "Cranks the volume into a thunderbolt",
+   "ja": "音量を上げて雷撃に変える"
+  },
+  "放棄不會留下紀錄。": {
+   "en": "Forfeiting won't be recorded.",
+   "ja": "棄権は記録に残りません。"
+  },
+  "放棄並離開": {
+   "en": "Forfeit and Leave",
+   "ja": "棄権して退出"
+  },
+  "效果不佳": {
+   "en": "Not very effective",
+   "ja": "いまひとつ"
+  },
+  "效果不太好……": {
+   "en": "It's not very effective…",
+   "ja": "効果はいまひとつ……"
+  },
+  "效果絕佳": {
+   "en": "Super effective",
+   "ja": "効果抜群"
+  },
+  "效果絕佳！": {
+   "en": "Super effective!",
+   "ja": "効果抜群！"
+  },
+  "敗": {
+   "en": "L",
+   "ja": "敗"
+  },
+  "整理思緒，恢復 HP": {
+   "en": "Gathers its thoughts, restoring HP",
+   "ja": "考えを整理してHP回復"
+  },
+  "數量": {
+   "en": "Count",
+   "ja": "数"
+  },
+  "新地點加成": {
+   "en": "New-place bonus",
+   "ja": "新しい場所ボーナス"
+  },
+  "新手訓練家": {
+   "en": "Rookie Trainer",
+   "ja": "新米トレーナー"
+  },
+  "旋轉傘面甩出暴雨": {
+   "en": "Spins its canopy to fling a downpour",
+   "ja": "傘を回して豪雨を浴びせる"
+  },
+  "旋風甩甩": {
+   "en": "Whirl Flick",
+   "ja": "つむじブンブン"
+  },
+  "日期": {
+   "en": "Date",
+   "ja": "日付"
+  },
+  "早安，%@！今天也來發現新的物靈吧。": {
+   "en": "Good morning, %@! Let's discover some new spirits today.",
+   "ja": "おはよう、%@！今日も新しい物霊を見つけよう。"
+  },
+  "星光凝聚": {
+   "en": "Starlight Focus",
+   "ja": "星光集束"
+  },
+  "星鏡學者": {
+   "en": "Stargazer Sage",
+   "ja": "星鏡の学者"
+  },
+  "是「%@」的靈氣！正在推算屬性與稀有度……": {
+   "en": "It's the aura of a “%@”! Working out its element and rarity…",
+   "ja": "「%@」の霊気だ！属性とレア度を算出中……"
+  },
+  "時間倒轉": {
+   "en": "Rewind",
+   "ja": "時間逆行"
+  },
+  "晚上 10 點後拍，暗屬性會偏多喔！": {
+   "en": "After 10 PM, Dark types show up more often!",
+   "ja": "夜10時以降は闇属性が多めだよ！"
+  },
+  "晚上 10 點後捕捉一次": {
+   "en": "Catch one after 10 PM",
+   "ja": "夜10時以降に1回捕まえる"
+  },
+  "晚上好，%@！夜晚的物靈特別有個性。": {
+   "en": "Good evening, %@! Spirits have extra personality at night.",
+   "ja": "こんばんは、%@！夜の物霊は個性的だよ。"
+  },
+  "晨光射線": {
+   "en": "Dawn Ray",
+   "ja": "朝陽ビーム"
+  },
+  "普通": {
+   "en": "Common",
+   "ja": "コモン"
+  },
+  "晴": {
+   "en": "Sunny",
+   "ja": "晴れ"
+  },
+  "晴天娃娃": {
+   "en": "Sunny Charm",
+   "ja": "てるてる坊主"
+  },
+  "暗": {
+   "en": "Dark",
+   "ja": "闇"
+  },
+  "暗影裁斷": {
+   "en": "Shadow Cut",
+   "ja": "影裁ち"
+  },
+  "曬太陽": {
+   "en": "Sunbathe",
+   "ja": "日なたぼっこ"
+  },
+  "曬曬太陽，恢復 HP": {
+   "en": "Soaks up the sun, restoring HP",
+   "ja": "日を浴びてHP回復"
+  },
+  "曬過一百個大太陽的毛巾，蓬鬆到可以乘風飛行，甩動時會捲起小旋風。": {
+   "en": "A towel dried under a hundred blazing suns, so fluffy it can ride the wind. Flick it and a little whirlwind spins up.",
+   "ja": "百回の強い日差しで干されたタオル。風に乗れるほどふわふわで、振ると小さなつむじ風が起こる。"
+  },
+  "書頁風暴": {
+   "en": "Page Storm",
+   "ja": "ページストーム"
+  },
+  "最終試煉": {
+   "en": "Final Trial",
+   "ja": "最終試練"
+  },
+  "最近戰報": {
+   "en": "Recent Battles",
+   "ja": "最近のバトル"
+  },
+  "有什麼想問的嗎？先去捕捉幾隻物靈，我就能幫你分析圖鑑囉！": {
+   "en": "Anything you want to ask? Catch a few spirits first and I can analyze your Dex!",
+   "ja": "何か聞きたいことはあるかな？まず物霊を何体か捕まえてくれたら、図鑑を分析してあげよう！"
+  },
+  "有什麼想問的嗎？我可以幫你翻翻圖鑑裡的 %lld 隻物靈。": {
+   "en": "Anything you want to ask? I can look through the %lld spirits in your Dex.",
+   "ja": "何か聞きたいことはあるかな？図鑑の%lld体の物霊を調べてあげよう。"
+  },
+  "望遠鏡": {
+   "en": "Telescope",
+   "ja": "望遠鏡"
+  },
+  "望遠鏡物靈": {
+   "en": "Telescope Spirit",
+   "ja": "望遠鏡の物霊"
+  },
+  "木": {
+   "en": "Wood",
+   "ja": "木"
+  },
+  "材質": {
+   "en": "Material",
+   "ja": "素材"
+  },
+  "查看卡片": {
+   "en": "View Card",
+   "ja": "カードを見る"
+  },
+  "梅雨季的守護者。一撐開，雨滴就會繞著它跳舞；被遺忘在捷運上三次，都自己找到路回家。": {
+   "en": "Guardian of the rainy season. When it opens, raindrops dance around it. It's been left on the MRT three times and found its own way home every time.",
+   "ja": "梅雨の守り神。開くと雨粒がまわりで踊りだす。MRTに3回置き忘れられたが、毎回自力で家に帰ってきた。"
+  },
+  "植": {
+   "en": "Plant",
+   "ja": "植"
+  },
+  "植物": {
+   "en": "Plant",
+   "ja": "植物"
+  },
+  "極・": {
+   "en": "Ultra ",
+   "ja": "極・"
+  },
+  "每天早上被裝滿熱咖啡，於是學會了噴出蒸氣火焰。摔過一次留下金色裂痕，從此更加勇敢。": {
+   "en": "Filled with hot coffee every morning, it learned to breathe steam flames. A fall once left it with a golden crack, and it's been braver ever since.",
+   "ja": "毎朝熱いコーヒーを注がれるうちに、蒸気の炎を吐けるようになった。一度落ちて金色のひびが入ってから、さらに勇敢になった。"
+  },
+  "毛巾": {
+   "en": "Towel",
+   "ja": "タオル"
+  },
+  "毛巾捲捲": {
+   "en": "Towelwhirl",
+   "ja": "タオルクルクル"
+  },
+  "毛巾物靈": {
+   "en": "Towel Spirit",
+   "ja": "タオルの物霊"
+  },
+  "水": {
+   "en": "Water",
+   "ja": "水"
+  },
+  "沒有原照片": {
+   "en": "No original photo",
+   "ja": "元の写真なし"
+  },
+  "沒有符合條件的物靈": {
+   "en": "No spirits match these filters",
+   "ja": "条件に合う物霊はいません"
+  },
+  "沾濕後用力一抽": {
+   "en": "Gets wet, then lashes hard",
+   "ja": "濡らして思いきり打ちつける"
+  },
+  "深夜 +8": {
+   "en": "Late night +8",
+   "ja": "深夜 +8"
+  },
+  "深夜加成": {
+   "en": "Late-night bonus",
+   "ja": "深夜ボーナス"
+  },
+  "深夜才出沒的珍奶物靈，杯中的黑珍珠像一顆顆小月亮，會把人吸進甜甜的夢裡。": {
+   "en": "A bubble tea spirit that only comes out late at night. The black pearls in its cup are like little moons that pull you into sweet dreams.",
+   "ja": "深夜にだけ現れるタピオカミルクティーの物霊。カップの黒い真珠は小さな月のようで、甘い夢へと誘う。"
+  },
+  "清涼水柱": {
+   "en": "Cool Jet",
+   "ja": "クールジェット"
+  },
+  "清除": {
+   "en": "Clear",
+   "ja": "消去"
+  },
+  "清除示範資料？": {
+   "en": "Clear demo data?",
+   "ja": "デモデータを消去しますか？"
+  },
+  "滑鼠": {
+   "en": "Mouse",
+   "ja": "マウス"
+  },
+  "滑鼠物靈": {
+   "en": "Mouse Spirit",
+   "ja": "マウスの物霊"
+  },
+  "滷汁漩渦": {
+   "en": "Sauce Swirl",
+   "ja": "煮汁渦巻き"
+  },
+  "滷滷飯糰獸": {
+   "en": "Bowlbeast",
+   "ja": "ルーロどんぶりん"
+  },
+  "滷肉飯": {
+   "en": "Braised Pork Rice",
+   "ja": "魯肉飯"
+  },
+  "滷肉飯物靈": {
+   "en": "Braised Pork Rice Spirit",
+   "ja": "魯肉飯の物霊"
+  },
+  "滾輪全速轉動": {
+   "en": "Spins its wheel at full speed",
+   "ja": "ホイールを全速回転"
+  },
+  "滾輪衝刺": {
+   "en": "Wheel Dash",
+   "ja": "ホイールダッシュ"
+  },
+  "濕毛巾鞭": {
+   "en": "Wet Towel Whip",
+   "ja": "濡れタオル鞭"
+  },
+  "火": {
+   "en": "Fire",
+   "ja": "火"
+  },
+  "無法讀取這張照片": {
+   "en": "Couldn't read this photo",
+   "ja": "この写真を読み込めません"
+  },
+  "熱拿鐵噴射": {
+   "en": "Hot Latte Blast",
+   "ja": "ホットラテ噴射"
+  },
+  "燼頁書靈": {
+   "en": "Embertome",
+   "ja": "ヒノページ"
+  },
+  "牠快要現形了，替牠畫一張肖像！": {
+   "en": "It's about to take shape — let's draw its portrait!",
+   "ja": "もうすぐ姿を現すぞ。肖像画を描いてあげよう！"
+  },
+  "物靈已同步到雲端，下次登入會自動還原。": {
+   "en": "Your spirits are synced to the cloud and will be restored next time you sign in.",
+   "ja": "物霊はクラウドに同期済みです。次回ログイン時に自動で復元されます。"
+  },
+  "物靈現身中……": {
+   "en": "A spirit is appearing…",
+   "ja": "物霊が姿を現している……"
+  },
+  "玻璃陶瓷": {
+   "en": "Glass & Ceramic",
+   "ja": "ガラス・陶器"
+  },
+  "珍奶啵啵": {
+   "en": "Bobaboba",
+   "ja": "タピオカポポ"
+  },
+  "珍珠奶茶": {
+   "en": "Bubble Tea",
+   "ja": "タピオカミルクティー"
+  },
+  "珍珠奶茶物靈": {
+   "en": "Bubble Tea Spirit",
+   "ja": "タピオカミルクティーの物霊"
+  },
+  "現在是 Lv %lld": {
+   "en": "Now Lv %lld",
+   "ja": "現在 Lv %lld"
+  },
+  "瓶蓋彈射": {
+   "en": "Cap Shot",
+   "ja": "キャップショット"
+  },
+  "瓷": {
+   "en": "Cer",
+   "ja": "陶"
+  },
+  "瓷瓷咖": {
+   "en": "Mugmug",
+   "ja": "マグマグ"
+  },
+  "用光滑杯身撞擊": {
+   "en": "Bumps with its smooth body",
+   "ja": "なめらかなボディで体当たり"
+  },
+  "用內建知識回答": {
+   "en": "Answering from built-in knowledge",
+   "ja": "内蔵の知識で回答"
+  },
+  "用全身撞向對手": {
+   "en": "Slams its whole body into the foe",
+   "ja": "全身で相手に体当たり"
+  },
+  "用厚實鍋身撞擊": {
+   "en": "Rams with its heavy pot body",
+   "ja": "分厚い鍋の体で体当たり"
+  },
+  "用吸管猛戳": {
+   "en": "Jabs hard with its straw",
+   "ja": "ストローで思いきり突く"
+  },
+  "甩出小旋風": {
+   "en": "Flicks out a little whirlwind",
+   "ja": "小さなつむじ風を起こす"
+  },
+  "甩動鑰匙圈": {
+   "en": "Swings its key ring",
+   "ja": "キーリングを振り回す"
+  },
+  "由一碗滷肉飯喚醒，身上永遠冒著熱氣。滷汁會化成水珠漂在身邊，誰靠近都會肚子餓。": {
+   "en": "Awakened from a bowl of braised pork rice, it's always steaming. Its sauce floats around it as droplets, and anyone who comes close gets hungry.",
+   "ja": "一杯の魯肉飯から目覚め、いつも湯気を立てている。煮汁が水滴となってまわりを漂い、近づく人はみんなお腹がすいてしまう。"
+  },
+  "略過": {
+   "en": "Skip",
+   "ja": "スキップ"
+  },
+  "疾風拖行": {
+   "en": "Gale Shuffle",
+   "ja": "疾風すり足"
+  },
+  "登入": {
+   "en": "Sign In",
+   "ja": "ログイン"
+  },
+  "登入後物靈會同步到雲端\n還能加好友、送卡、對戰": {
+   "en": "Sign in to sync your spirits to the cloud\nand add friends, send cards, and battle",
+   "ja": "ログインすると物霊がクラウドに同期され\nフレンド追加・カード送付・バトルができます"
+  },
+  "登出": {
+   "en": "Sign Out",
+   "ja": "ログアウト"
+  },
+  "發射熱騰騰的飯粒": {
+   "en": "Fires piping-hot rice grains",
+   "ja": "アツアツの米粒を発射"
+  },
+  "盆栽": {
+   "en": "Potted Plant",
+   "ja": "鉢植え"
+  },
+  "盆栽物靈": {
+   "en": "Potted Plant Spirit",
+   "ja": "鉢植えの物霊"
+  },
+  "目前最強的是「%@」，Lv %lld、戰力 %lld！%@屬性剋%@，派它打頭陣準沒錯。": {
+   "en": "Your strongest right now is “%1$@” — Lv %2$lld, Power %3$lld! %4$@ beats %5$@, so lead with it.",
+   "ja": "今一番強いのは「%1$@」、Lv %2$lld・戦力 %3$lld！%4$@属性は%5$@に強いから、先鋒にすれば間違いなし。"
+  },
+  "看不出這是什麼，換個角度或靠近一點再拍一次吧！": {
+   "en": "I can't tell what this is. Try another angle or get a little closer!",
+   "ja": "これが何なのか分からないな。角度を変えるか、もう少し近づいて撮ってみて！"
+  },
+  "看圖鑑": {
+   "en": "View Dex",
+   "ja": "図鑑を見る"
+  },
+  "看插圖": {
+   "en": "See Art",
+   "ja": "イラストを見る"
+  },
+  "知識補給": {
+   "en": "Study Break",
+   "ja": "知識補給"
+  },
+  "確定要登出嗎？": {
+   "en": "Sign out?",
+   "ja": "ログアウトしますか？"
+  },
+  "確定要送出嗎？": {
+   "en": "Send it?",
+   "ja": "本当に送りますか？"
+  },
+  "磨亮刀鋒，恢復 HP": {
+   "en": "Hones its blades, restoring HP",
+   "ja": "刃を研いでHP回復"
+  },
+  "磨刃": {
+   "en": "Sharpen",
+   "ja": "刃研ぎ"
+  },
+  "示範資料": {
+   "en": "Demo Data",
+   "ja": "デモデータ"
+  },
+  "示範資料已清除": {
+   "en": "Demo data cleared",
+   "ja": "デモデータを消去しました"
+  },
+  "示範資料已載入": {
+   "en": "Demo data loaded",
+   "ja": "デモデータを読み込みました"
+  },
+  "祈求放晴，恢復 HP": {
+   "en": "Wishes for clear skies, restoring HP",
+   "ja": "晴れを祈ってHP回復"
+  },
+  "禁頁低語": {
+   "en": "Forbidden Whisper",
+   "ja": "禁書のささやき"
+  },
+  "秒針刺擊": {
+   "en": "Second Hand Jab",
+   "ja": "秒針突き"
+  },
+  "移除好友": {
+   "en": "Remove Friend",
+   "ja": "フレンドを削除"
+  },
+  "稀有": {
+   "en": "Rare",
+   "ja": "レア"
+  },
+  "稀有度": {
+   "en": "Rarity",
+   "ja": "レア度"
+  },
+  "稀有度分數 %lld": {
+   "en": "Rarity score %lld",
+   "ja": "レア度スコア %lld"
+  },
+  "稀有度看四件事：物品本身、情境、運氣和我的鑑定。深夜 22:00 後 +8、雨天 +6、第一次去的地方 +6、第一次拍到的物品 +5，疊起來就有機會出傳說！": {
+   "en": "Rarity depends on four things: the object itself, the situation, luck, and my appraisal. After 10 PM +8, rainy days +6, a place you've never been +6, and an object you've never caught +5 — stack them and you might get a Legendary!",
+   "ja": "レア度は4つで決まる。物そのもの、状況、運、そして私の鑑定だ。夜10時以降 +8、雨の日 +6、初めての場所 +6、初めて撮る物 +5。重なればレジェンドも夢じゃない！"
+  },
+  "稀有物靈！": {
+   "en": "A Rare spirit!",
+   "ja": "レアな物霊！"
+  },
+  "窗台": {
+   "en": "Windowsill",
+   "ja": "窓辺"
+  },
+  "窗台上的小盆栽，白天努力曬太陽，把光收集在葉子裡。睡覺時會發出微微的金光。": {
+   "en": "A little potted plant on the windowsill that works hard soaking up sun all day, storing the light in its leaves. It glows faintly gold while it sleeps.",
+   "ja": "窓辺の小さな鉢植え。昼間は一生懸命日を浴びて、光を葉にためこむ。眠っているときはほのかに金色に光る。"
+  },
+  "第一次捕捉到「%@」類！": {
+   "en": "First “%@” caught!",
+   "ja": "「%@」を初めて捕まえた！"
+  },
+  "筆記本": {
+   "en": "Notebook",
+   "ja": "ノート"
+  },
+  "筆記本物靈": {
+   "en": "Notebook Spirit",
+   "ja": "ノートの物霊"
+  },
+  "筆記燎原": {
+   "en": "Notes Ablaze",
+   "ja": "ノート燎原"
+  },
+  "等級": {
+   "en": "Level",
+   "ja": "レベル"
+  },
+  "篩選與排序": {
+   "en": "Filter & Sort",
+   "ja": "絞り込みと並べ替え"
+  },
+  "粗吸管衝擊": {
+   "en": "Fat Straw Strike",
+   "ja": "太ストローアタック"
+  },
+  "精準的一刺": {
+   "en": "A precise stab",
+   "ja": "正確なひと突き"
+  },
+  "系辦咖啡角": {
+   "en": "Dept. Coffee Corner",
+   "ja": "学科のコーヒーコーナー"
+  },
+  "紙刃風暴": {
+   "en": "Paper Blade Storm",
+   "ja": "紙刃の嵐"
+  },
+  "紙木": {
+   "en": "Paper & Wood",
+   "ja": "紙・木"
+  },
+  "綠芽仔": {
+   "en": "Sproutling",
+   "ja": "めばえっこ"
+  },
+  "網路連線失敗，請稍後再試": {
+   "en": "Network error. Please try again later.",
+   "ja": "ネットワークに接続できません。しばらくしてから再度お試しください"
+  },
+  "編號": {
+   "en": "Number",
+   "ja": "番号"
+  },
+  "編輯": {
+   "en": "Edit",
+   "ja": "編集"
+  },
+  "總在抽屜深處等待的剪刀物靈。只在月光下開合雙刃，據說能剪斷惡夢的線。": {
+   "en": "A scissors spirit that always waits deep in the drawer. It only opens and closes its blades by moonlight, and they say it can snip the threads of nightmares.",
+   "ja": "いつも引き出しの奥で待っているはさみの物霊。月明かりの下でだけ刃を開閉し、悪夢の糸を断ち切れるという。"
+  },
+  "總戰力": {
+   "en": "Total Power",
+   "ja": "総戦力"
+  },
+  "繼續戰鬥": {
+   "en": "Keep Fighting",
+   "ja": "戦い続ける"
+  },
+  "續杯": {
+   "en": "Refill",
+   "ja": "おかわり"
+  },
+  "翻面看原照片": {
+   "en": "Flip to Photo",
+   "ja": "裏返して元写真"
+  },
+  "耳機": {
+   "en": "Headphones",
+   "ja": "ヘッドホン"
+  },
+  "耳機物靈": {
+   "en": "Headphones Spirit",
+   "ja": "ヘッドホンの物霊"
+  },
+  "自習室": {
+   "en": "Study Room",
+   "ja": "自習室"
+  },
+  "萬物博士": {
+   "en": "Professor Omni",
+   "ja": "万物博士"
+  },
+  "萬物博士的老夥伴，看過上萬顆星星。鏡片裡收藏著第一道星光，出手時整片天空都會亮起來。": {
+   "en": "Professor Omni's old companion, which has seen tens of thousands of stars. Its lens holds the very first starlight, and when it attacks the whole sky lights up.",
+   "ja": "万物博士の古い相棒で、何万もの星を見てきた。レンズには最初の星の光が宿り、攻撃すると空一面が輝く。"
+  },
+  "萬物圖鑑": {
+   "en": "Omnidex",
+   "ja": "万物図鑑"
+  },
+  "萬物圖鑑 Omnidex": {
+   "en": "Omnidex",
+   "ja": "万物図鑑 Omnidex"
+  },
+  "萬物皆有靈": {
+   "en": "Everything Has a Spirit",
+   "ja": "万物に霊あり"
+  },
+  "萬物皆有靈。拍下身邊的東西，喚醒屬於你的物靈。": {
+   "en": "Everything has a spirit. Snap the things around you and awaken spirits of your own.",
+   "ja": "万物に霊あり。身の回りの物を撮って、あなただけの物霊を目覚めさせよう。"
+  },
+  "落敗……": {
+   "en": "Defeat…",
+   "ja": "敗北……"
+  },
+  "葉片飛鏢": {
+   "en": "Leaf Dart",
+   "ja": "リーフダーツ"
+  },
+  "衝撞": {
+   "en": "Ram",
+   "ja": "体当たり"
+  },
+  "被吸收的物靈會消失，牠們的經驗值會傳給主角。": {
+   "en": "Absorbed spirits will disappear, and their EXP passes to the evolving spirit.",
+   "ja": "吸収された物霊は消え、経験値は主役に引き継がれます。"
+  },
+  "被好好回收過兩次的寶特瓶，對世界充滿感激，戰鬥時會噴出清涼的水柱。": {
+   "en": "A plastic bottle that's been properly recycled twice and is grateful to the world. In battle it sprays cool jets of water.",
+   "ja": "2回きちんとリサイクルされたペットボトル。世界に感謝していて、戦うときは冷たい水流を噴き出す。"
+  },
+  "被踩過三千次仍不放棄的室內鞋。深夜會自己走到門口，守護主人回家的路。": {
+   "en": "A house slipper that's been stepped on three thousand times and still hasn't given up. Late at night it walks itself to the door to guard its owner's way home.",
+   "ja": "三千回踏まれてもあきらめない室内履き。深夜にはひとりで玄関まで歩き、持ち主の帰り道を守っている。"
+  },
+  "補充營養，恢復 HP": {
+   "en": "Refuels, restoring HP",
+   "ja": "栄養補給でHP回復"
+  },
+  "複製": {
+   "en": "Copy",
+   "ja": "コピー"
+  },
+  "要使用哪一招？": {
+   "en": "Which move?",
+   "ja": "どの技を使う？"
+  },
+  "要放棄這場對戰嗎？": {
+   "en": "Forfeit this battle?",
+   "ja": "このバトルを棄権しますか？"
+  },
+  "要離開離線模式嗎？": {
+   "en": "Leave offline mode?",
+   "ja": "オフラインモードを終了しますか？"
+  },
+  "觀星冥想": {
+   "en": "Stargaze",
+   "ja": "星見瞑想"
+  },
+  "觸覺回饋": {
+   "en": "Haptics",
+   "ja": "触覚フィードバック"
+  },
+  "訓練場": {
+   "en": "Training Ground",
+   "ja": "練習場"
+  },
+  "訓練家": {
+   "en": "Trainer",
+   "ja": "トレーナー"
+  },
+  "訓練家升級！": {
+   "en": "Trainer level up!",
+   "ja": "トレーナーレベルアップ！"
+  },
+  "訓練家名稱": {
+   "en": "Trainer name",
+   "ja": "トレーナー名"
+  },
+  "設定": {
+   "en": "Settings",
+   "ja": "設定"
+  },
+  "設定好防守隊伍": {
+   "en": "Defense team set",
+   "ja": "防衛チームを設定しました"
+  },
+  "設為今日夥伴": {
+   "en": "Make Today's Partner",
+   "ja": "今日の相棒にする"
+  },
+  "設為夥伴": {
+   "en": "Set as Partner",
+   "ja": "相棒にする"
+  },
+  "註冊": {
+   "en": "Sign Up",
+   "ja": "登録"
+  },
+  "語言": {
+   "en": "Language",
+   "ja": "言語"
+  },
+  "請先登入": {
+   "en": "Please sign in first",
+   "ja": "先にログインしてください"
+  },
+  "請到「設定」開啟 Apple Intelligence，物靈才會有專屬名字與故事。": {
+   "en": "Turn on Apple Intelligence in Settings so your spirits get their own names and stories.",
+   "ja": "「設定」で Apple Intelligence をオンにすると、物霊に専用の名前とストーリーが付きます。"
+  },
+  "讀出黑暗咒文": {
+   "en": "Reads out a dark incantation",
+   "ja": "闇の呪文を読み上げる"
+  },
+  "讓一隻物靈進化": {
+   "en": "Evolve a spirit",
+   "ja": "物霊を1体進化させる"
+  },
+  "資料只存在這台裝置，沒有好友、送卡與好友對戰。之後可以在「我的」改登入。": {
+   "en": "Data stays on this device only — no friends, gifting, or friend battles. You can sign in later from the Me tab.",
+   "ja": "データはこの端末にのみ保存され、フレンド・カード送付・フレンドバトルは使えません。あとで「マイページ」からログインできます。"
+  },
+  "贏得一場好友對戰": {
+   "en": "Win a friend battle",
+   "ja": "フレンドバトルで1勝する"
+  },
+  "贏得一場對戰": {
+   "en": "Win a battle",
+   "ja": "バトルで1勝する"
+  },
+  "超・": {
+   "en": "Super ",
+   "ja": "超・"
+  },
+  "距離下一級 %lld%%": {
+   "en": "%lld%% to next level",
+   "ja": "次のレベルまで %lld%%"
+  },
+  "載入 8 隻插畫物靈、對戰紀錄與台北的捕獲地點，方便展示所有功能。清除時只會刪掉示範資料。": {
+   "en": "Loads 8 illustrated spirits, battle records, and catch locations around Taipei to show off every feature. Clearing only removes the demo data.",
+   "ja": "イラスト付きの物霊8体、バトル記録、台北の捕獲地点を読み込んで、すべての機能を試せます。消去するとデモデータだけが削除されます。"
+  },
+  "輸入好友碼，例如 OMNI-1234": {
+   "en": "Enter a friend code, e.g. OMNI-1234",
+   "ja": "フレンドコードを入力（例：OMNI-1234）"
+  },
+  "辨識為「%@」": {
+   "en": "Identified as “%@”",
+   "ja": "「%@」と識別"
+  },
+  "辨識物品": {
+   "en": "Identify object",
+   "ja": "物を識別"
+  },
+  "近 7 天捕捉": {
+   "en": "Catches, Last 7 Days",
+   "ja": "直近7日間の捕獲"
+  },
+  "迴音蝠": {
+   "en": "Echobat",
+   "ja": "エコーバット"
+  },
+  "迴音蝠的雷鳴音波正中阿哲的不鏽鋼鍋靈，金屬怕雷，效果絕佳！你以 3 : 1 拿下這場對決。": {
+   "en": "Echobat's Thunder Sonic hit Zhe's Steelpot square on — Metal fears Thunder, super effective! You took the match 3 : 1.",
+   "ja": "エコーバットの雷鳴音波がアジェのステンレス鍋霊に直撃。金属は雷に弱く効果抜群！3 : 1で勝利をつかんだ。"
+  },
+  "送出": {
+   "en": "Send",
+   "ja": "送る"
+  },
+  "送出「%@」": {
+   "en": "Send “%@”",
+   "ja": "「%@」を送る"
+  },
+  "送出後無法收回。": {
+   "en": "Once sent, it can't be taken back.",
+   "ja": "送信後は取り消せません。"
+  },
+  "送出後這隻物靈會從你的圖鑑移到好友那裡。": {
+   "en": "Once sent, this spirit moves from your Dex to your friend's.",
+   "ja": "送ると、この物霊はあなたの図鑑からフレンドのもとへ移ります。"
+  },
+  "送給 %@": {
+   "en": "Send to %@",
+   "ja": "%@に送る"
+  },
+  "送給好友": {
+   "en": "Send to Friend",
+   "ja": "フレンドに送る"
+  },
+  "這個 Email 已經註冊過了，請直接登入": {
+   "en": "This email is already registered. Please sign in.",
+   "ja": "このメールアドレスは登録済みです。ログインしてください"
+  },
+  "這台裝置不支援 Apple Intelligence，物靈會使用預設名稱。": {
+   "en": "This device doesn't support Apple Intelligence, so spirits will get default names.",
+   "ja": "この端末は Apple Intelligence に対応していないため、物霊には標準の名前が付きます。"
+  },
+  "這台裝置沒有相機": {
+   "en": "This device has no camera",
+   "ja": "この端末にはカメラがありません"
+  },
+  "這張照片讀取失敗，換一張再試試看吧！": {
+   "en": "Couldn't read this photo. Try another one!",
+   "ja": "この写真を読み込めませんでした。別の写真で試してみて！"
+  },
+  "這是你自己的好友碼喔！": {
+   "en": "That's your own friend code!",
+   "ja": "それはあなた自身のフレンドコードです！"
+  },
+  "這麼晚還沒睡，%@？深夜是捕捉稀有物靈的好時機！": {
+   "en": "Still up this late, %@? Late night is a great time to find rare spirits!",
+   "ja": "こんな時間まで起きてるのかい、%@？深夜はレアな物霊を捕まえるチャンスだ！"
+  },
+  "速度": {
+   "en": "Speed",
+   "ja": "素早さ"
+  },
+  "連續天數": {
+   "en": "Day Streak",
+   "ja": "連続日数"
+  },
+  "連續捕捉 %lld 天": {
+   "en": "%lld-day catch streak",
+   "ja": "%lld日連続捕獲"
+  },
+  "連點速度快到冒火花的滑鼠物靈，最喜歡在對手眼前畫圈圈。": {
+   "en": "A mouse spirit that clicks so fast it throws sparks. Its favorite trick is drawing circles right in front of its opponent's eyes.",
+   "ja": "連打が速すぎて火花が出るマウスの物霊。相手の目の前でぐるぐる円を描くのが大好き。"
+  },
+  "連點電擊": {
+   "en": "Click Shock",
+   "ja": "連打ショック"
+  },
+  "進化": {
+   "en": "Evolve",
+   "ja": "進化"
+  },
+  "進化中…": {
+   "en": "Evolving…",
+   "ja": "進化中…"
+  },
+  "進化儀式": {
+   "en": "Evolution Ritual",
+   "ja": "進化の儀式"
+  },
+  "選擇 2 隻要被吸收的同類物靈": {
+   "en": "Choose 2 spirits of the same kind to absorb",
+   "ja": "吸収させる同じ種類の物霊を2体選ぶ"
+  },
+  "選擇 3 隻出戰": {
+   "en": "Choose 3 to battle",
+   "ja": "出撃する3体を選ぶ"
+  },
+  "還沒完成的有 %@。先挑最簡單的那個下手吧！": {
+   "en": "Still to do: %@. Start with the easiest one!",
+   "ja": "残っているのは %@。一番簡単なものから始めよう！"
+  },
+  "還沒有好友。到「我的」分享你的好友碼吧！": {
+   "en": "No friends yet. Share your friend code from the Me tab!",
+   "ja": "まだフレンドがいません。「マイページ」でフレンドコードを共有しよう！"
+  },
+  "還沒有好友。到「我的」輸入好友碼加好友吧！": {
+   "en": "No friends yet. Enter a friend code in the Me tab to add one!",
+   "ja": "まだフレンドがいません。「マイページ」でフレンドコードを入力して追加しよう！"
+  },
+  "還沒有對戰紀錄。先挑戰小魚練練手吧！": {
+   "en": "No battles yet. Warm up by challenging Yu!",
+   "ja": "まだバトル記録がありません。まずはシャオユーに挑戦して腕慣らししよう！"
+  },
+  "還沒設定 Firebase": {
+   "en": "Firebase isn't set up",
+   "ja": "Firebase が未設定です"
+  },
+  "釉面反擊": {
+   "en": "Glaze Counter",
+   "ja": "釉薬カウンター"
+  },
+  "釋放收集的陽光": {
+   "en": "Releases stored sunlight",
+   "ja": "ためた日光を放つ"
+  },
+  "重低音衝擊": {
+   "en": "Bass Drop",
+   "ja": "重低音インパクト"
+  },
+  "重新開機": {
+   "en": "Reboot",
+   "ja": "再起動"
+  },
+  "重新顯示提示": {
+   "en": "Show Tips Again",
+   "ja": "ヒントを再表示"
+  },
+  "重設": {
+   "en": "Reset",
+   "ja": "リセット"
+  },
+  "重設密碼信已寄出，請查看信箱": {
+   "en": "Password reset email sent. Check your inbox.",
+   "ja": "パスワード再設定メールを送信しました。受信トレイを確認してください"
+  },
+  "重點整理": {
+   "en": "Highlights",
+   "ja": "要点まとめ"
+  },
+  "金": {
+   "en": "Met",
+   "ja": "金"
+  },
+  "金屬": {
+   "en": "Metal",
+   "ja": "金属"
+  },
+  "鋼刃交叉": {
+   "en": "Steel Cross",
+   "ja": "鋼刃クロス"
+  },
+  "鍋子": {
+   "en": "Pot",
+   "ja": "鍋"
+  },
+  "鍋子物靈": {
+   "en": "Pot Spirit",
+   "ja": "鍋の物霊"
+  },
+  "鍋蓋閃光": {
+   "en": "Lid Flash",
+   "ja": "鍋ぶたフラッシュ"
+  },
+  "鏡片折射": {
+   "en": "Lens Refraction",
+   "ja": "レンズ屈折"
+  },
+  "鐵壁鍋身": {
+   "en": "Iron Wall Pot",
+   "ja": "鉄壁ボディ"
+  },
+  "鑑定中": {
+   "en": "Appraising",
+   "ja": "鑑定中"
+  },
+  "鑑定失敗": {
+   "en": "Appraisal failed",
+   "ja": "鑑定失敗"
+  },
+  "鑑定屬性與稀有度": {
+   "en": "Appraise element and rarity",
+   "ja": "属性とレア度を鑑定"
+  },
+  "鑰匙": {
+   "en": "Key",
+   "ja": "カギ"
+  },
+  "鑰匙圈連打": {
+   "en": "Keyring Flurry",
+   "ja": "キーリング連打"
+  },
+  "鑰匙物靈": {
+   "en": "Key Spirit",
+   "ja": "カギの物霊"
+  },
+  "鑰匙騎士": {
+   "en": "Key Knight",
+   "ja": "カギナイト"
+  },
+  "長按卡片可以送給好友": {
+   "en": "Long-press a card to send it to a friend",
+   "ja": "カードを長押しするとフレンドに送れます"
+  },
+  "開始冒險": {
+   "en": "Start Adventure",
+   "ja": "冒険を始める"
+  },
+  "開始捕捉": {
+   "en": "Start Catching",
+   "ja": "捕まえに行く"
+  },
+  "開始進化": {
+   "en": "Begin Evolution",
+   "ja": "進化を始める"
+  },
+  "關於萬物圖鑑・授權": {
+   "en": "About Omnidex · Licenses",
+   "ja": "万物図鑑について・ライセンス"
+  },
+  "防守 vs %@": {
+   "en": "Defense vs %@",
+   "ja": "防衛 vs %@"
+  },
+  "防守失敗": {
+   "en": "Defense lost",
+   "ja": "防衛失敗"
+  },
+  "防守成功！": {
+   "en": "Defense held!",
+   "ja": "防衛成功！"
+  },
+  "防禦": {
+   "en": "Defense",
+   "ja": "防御"
+  },
+  "阿哲": {
+   "en": "Zhe",
+   "ja": "アジェ"
+  },
+  "降噪結界": {
+   "en": "Noise-Cancel Barrier",
+   "ja": "ノイキャン結界"
+  },
+  "隔絕雜音，恢復 HP": {
+   "en": "Blocks out the noise, restoring HP",
+   "ja": "雑音を遮断してHP回復"
+  },
+  "雖然%@，最後仍以 %lld : %lld 惜敗給%@。調整屬性再來一次吧！": {
+   "en": "Even though %1$@, you narrowly lost to %4$@ %2$lld : %3$lld. Adjust your elements and try again!",
+   "ja": "%1$@！しかし最後は%2$lld : %3$lldで%4$@に惜敗。属性を調整してもう一度挑戦しよう！"
+  },
+  "雙刃交錯斬擊": {
+   "en": "A crossing double-blade slash",
+   "ja": "二刀を交差させて斬る"
+  },
+  "雙刃剪剪": {
+   "en": "Snipsnip",
+   "ja": "チョキチョキ"
+  },
+  "離線模式": {
+   "en": "Offline Mode",
+   "ja": "オフラインモード"
+  },
+  "離線模式不能挑戰好友。登入後就能和朋友非同步對戰。": {
+   "en": "You can't challenge friends in offline mode. Sign in to battle friends asynchronously.",
+   "ja": "オフラインモードではフレンドに挑戦できません。ログインすると非同期でフレンドとバトルできます。"
+  },
+  "離線模式沒有好友功能。到下方「帳號」登入，就能加好友、送卡、非同步對戰。": {
+   "en": "Friends aren't available in offline mode. Sign in under Account below to add friends, send cards, and battle asynchronously.",
+   "ja": "オフラインモードではフレンド機能を使えません。下の「アカウント」からログインすると、フレンド追加・カード送付・非同期バトルができます。"
+  },
+  "離線模式無法送卡。登入帳號後就能和好友交換物靈。": {
+   "en": "You can't send cards in offline mode. Sign in to trade spirits with friends.",
+   "ja": "オフラインモードではカードを送れません。ログインするとフレンドと物霊を交換できます。"
+  },
+  "離線資料會保留在這台裝置上。": {
+   "en": "Your offline data stays on this device.",
+   "ja": "オフラインのデータはこの端末に残ります。"
+  },
+  "離線開始": {
+   "en": "Start Offline",
+   "ja": "オフラインで始める"
+  },
+  "離開": {
+   "en": "Leave",
+   "ja": "退出"
+  },
+  "離開離線模式並登入": {
+   "en": "Leave Offline Mode and Sign In",
+   "ja": "オフラインモードを終了してログイン"
+  },
+  "雨": {
+   "en": "Rain",
+   "ja": "雨"
+  },
+  "雨傘": {
+   "en": "Umbrella",
+   "ja": "傘"
+  },
+  "雨傘物靈": {
+   "en": "Umbrella Spirit",
+   "ja": "傘の物霊"
+  },
+  "雨天 +6": {
+   "en": "Rain +6",
+   "ja": "雨の日 +6"
+  },
+  "雨天加成": {
+   "en": "Rainy-day bonus",
+   "ja": "雨の日ボーナス"
+  },
+  "雪": {
+   "en": "Snow",
+   "ja": "雪"
+  },
+  "雷": {
+   "en": "Thunder",
+   "ja": "雷"
+  },
+  "雷鎖突擊": {
+   "en": "Thunderlock Rush",
+   "ja": "雷錠突撃"
+  },
+  "雷雨": {
+   "en": "Thunderstorm",
+   "ja": "雷雨"
+  },
+  "雷鳴音波": {
+   "en": "Thunder Sonic",
+   "ja": "雷鳴音波"
+  },
+  "電": {
+   "en": "Elec",
+   "ja": "電"
+  },
+  "電子": {
+   "en": "Electronic",
+   "ja": "電子"
+  },
+  "電子產品最容易帶出雷屬性，耳機、滑鼠都可以試試！": {
+   "en": "Electronics are most likely to bring out Thunder types — try headphones or a mouse!",
+   "ja": "電子機器は雷属性が出やすいよ。ヘッドホンやマウスを試してみて！"
+  },
+  "需要相機權限才能拍照": {
+   "en": "Camera access is needed to take photos",
+   "ja": "撮影にはカメラへのアクセスが必要です"
+  },
+  "震動空氣撞向對手": {
+   "en": "Shakes the air into the foe",
+   "ja": "空気を震わせて相手にぶつける"
+  },
+  "霧": {
+   "en": "Fog",
+   "ja": "霧"
+  },
+  "鞋底連續拍打": {
+   "en": "Rapid sole slaps",
+   "ja": "靴底で連続パタパタ"
+  },
+  "音效": {
+   "en": "Sound Effects",
+   "ja": "効果音"
+  },
+  "領取": {
+   "en": "Claim",
+   "ja": "受け取る"
+  },
+  "風": {
+   "en": "Wind",
+   "ja": "風"
+  },
+  "食": {
+   "en": "Food",
+   "ja": "食"
+  },
+  "食物": {
+   "en": "Food",
+   "ja": "食べ物"
+  },
+  "食物類物品最容易帶出火屬性，去廚房找找吧！": {
+   "en": "Food items are most likely to bring out Fire types — go look in the kitchen!",
+   "ja": "食べ物は火属性が出やすいよ。キッチンを探してみよう！"
+  },
+  "飯粒連射": {
+   "en": "Rice Barrage",
+   "ja": "米粒連射"
+  },
+  "馬克杯": {
+   "en": "Mug",
+   "ja": "マグカップ"
+  },
+  "馬克杯物靈": {
+   "en": "Mug Spirit",
+   "ja": "マグカップの物霊"
+  },
+  "驟雨迴旋": {
+   "en": "Squall Spin",
+   "ja": "スコールスピン"
+  },
+  "體力": {
+   "en": "HP",
+   "ja": "体力"
+  },
+  "高攻、極脆": {
+   "en": "High attack, very fragile",
+   "ja": "高攻撃・紙装甲"
+  },
+  "高特攻": {
+   "en": "Strong elemental attacks",
+   "ja": "属性攻撃が高い"
+  },
+  "高特攻、低防": {
+   "en": "Strong elemental attacks, low defense",
+   "ja": "属性攻撃が高い・防御低め"
+  },
+  "高血量": {
+   "en": "High HP",
+   "ja": "HPが高い"
+  },
+  "高速度": {
+   "en": "High speed",
+   "ja": "素早さが高い"
+  },
+  "高速點擊放電": {
+   "en": "High-speed click discharge",
+   "ja": "高速クリック放電"
+  },
+  "高速齒輪放電": {
+   "en": "High-speed gear discharge",
+   "ja": "高速歯車放電"
+  },
+  "高防禦": {
+   "en": "High defense",
+   "ja": "防御が高い"
+  },
+  "魚": {
+   "en": "Y",
+   "ja": "魚"
+  },
+  "黑珍珠月蝕": {
+   "en": "Black Pearl Eclipse",
+   "ja": "黒真珠の月蝕"
+  },
+  "點燃滿頁重點": {
+   "en": "Sets every highlighted page ablaze",
+   "ja": "マーカーだらけのページに火をつける"
+  },
+  "點點鼠": {
+   "en": "Clickmouse",
+   "ja": "クリックマウス"
+  },
+  "齒輪雷擊": {
+   "en": "Gear Bolt",
+   "ja": "歯車サンダー"
+  },
+  "已收集 %lld": {
+   "en": "%lld collected",
+   "ja": "収集 %lld"
+  },
+  "打開 App 領取今天的任務": {
+   "en": "Open the app to get today's quests",
+   "ja": "アプリを開いて今日のクエストを受け取ろう"
+  },
+  "看看今天的夥伴物靈和每日任務進度。": {
+   "en": "See today's partner spirit and your daily quest progress.",
+   "ja": "今日の相棒の物霊とデイリークエストの進み具合をチェック。"
+  },
+  "還沒有夥伴": {
+   "en": "No partner yet",
+   "ja": "相棒はまだいません"
+  },
+  "npc.initial.fish": {
+   "en": "Y",
+   "ja": "魚"
+  },
+  "npc.initial.zhe": {
+   "en": "Z",
+   "ja": "哲"
+  },
+  "npc.initial.qing": {
+   "en": "C",
+   "ja": "晴"
+  },
+  "npc.initial.doctor": {
+   "en": "P",
+   "ja": "博"
+  }
+ }
+}

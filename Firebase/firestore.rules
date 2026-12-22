@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+
+    // 好友碼 → uid 對照表
+    match /friendCodes/{code} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    // 訓練家公開資料（名稱、等級、戰績、防守隊伍）
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow write: if isOwner(uid);
+
+      // 公開圖鑑（給好友看）
+      match /monsters/{monsterId} {
+        allow read: if signedIn();
+        allow write: if isOwner(uid);
+      }
+
+      // 好友關係：加好友時雙方各寫一筆
+      match /friends/{friendUid} {
+        allow read: if isOwner(uid);
+        allow create, update, delete: if isOwner(uid) || (signedIn() && request.auth.uid == friendUid);
+      }
+
+      // 收到的卡片（送卡）
+      match /inbox/{itemId} {
+        allow create: if signedIn() && request.resource.data.fromUid == request.auth.uid;
+        allow read, delete: if isOwner(uid);
+      }
+
+      // 對戰動態（好友挑戰了你的防守隊伍）
+      match /feed/{itemId} {
+        allow create: if signedIn() && request.resource.data.fromUid == request.auth.uid;
+        allow read, delete: if isOwner(uid);
+      }
+    }
+  }
+}

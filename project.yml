@@ -1,0 +1,111 @@
+name: Omnidex
+options:
+  bundleIdPrefix: com.weiwei
+  deploymentTarget:
+    iOS: "26.0"
+  developmentLanguage: zh-Hant
+  createIntermediateGroups: true
+  groupSortPosition: top
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: MTYCJX5U3V
+    SWIFT_EMIT_LOC_STRINGS: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+
+packages:
+  Firebase:
+    url: https://github.com/firebase/firebase-ios-sdk
+    from: "12.0.0"
+  Pow:
+    url: https://github.com/EmergeTools/Pow
+    from: "1.0.5"
+  ConfettiSwiftUI:
+    url: https://github.com/simibac/ConfettiSwiftUI
+    from: "3.0.0"
+  Lottie:
+    url: https://github.com/airbnb/lottie-spm
+    from: "4.6.0"
+  Vortex:
+    url: https://github.com/twostraws/Vortex
+    from: "1.0.6"
+  Inferno:
+    url: https://github.com/twostraws/Inferno
+    revision: a40c7a0bdec03aae1bd0b96c41d6a75451bafd2c
+  Glur:
+    url: https://github.com/joogps/Glur
+    from: "2.1.0"
+
+targets:
+  Omnidex:
+    type: application
+    platform: iOS
+    sources:
+      - path: Omnidex
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.weiwei.omnidex
+        INFOPLIST_FILE: Omnidex/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Omnidex/Omnidex.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_MACCATALYST: NO
+    dependencies:
+      - package: Firebase
+        product: FirebaseAuth
+      - package: Firebase
+        product: FirebaseFirestore
+      - package: Pow
+      - package: ConfettiSwiftUI
+      - package: Lottie
+      - package: Vortex
+      - package: Inferno
+      - package: Glur
+      - target: OmnidexWidget
+        embed: true
+
+  OmnidexWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: OmnidexWidget
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.weiwei.omnidex.widget
+        INFOPLIST_FILE: OmnidexWidget/Info.plist
+        CODE_SIGN_ENTITLEMENTS: OmnidexWidget/OmnidexWidget.entitlements
+        TARGETED_DEVICE_FAMILY: "1"
+        SKIP_INSTALL: YES
+
+  OmnidexTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: OmnidexTests
+    dependencies:
+      - target: Omnidex
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.weiwei.omnidex.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Omnidex.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Omnidex
+        BUNDLE_LOADER: $(TEST_HOST)
+
+schemes:
+  Omnidex:
+    build:
+      targets:
+        Omnidex: all
+        OmnidexWidget: all
+    test:
+      targets:
+        - OmnidexTests
+    run:
+      config: Debug

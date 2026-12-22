@@ -1,0 +1,102 @@
+{
+  "sourceLanguage" : "zh-Hant",
+  "strings" : {
+    "今日任務" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today's Quests"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日のクエスト"
+          }
+        }
+      }
+    },
+    "今日夥伴" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today's Partner"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日の相棒"
+          }
+        }
+      }
+    },
+    "已收集 %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld collected"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "収集 %lld"
+          }
+        }
+      }
+    },
+    "打開 App 領取今天的任務" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open the app to get today's quests"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アプリを開いて今日のクエストを受け取ろう"
+          }
+        }
+      }
+    },
+    "看看今天的夥伴物靈和每日任務進度。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See today's partner spirit and your daily quest progress."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日の相棒の物霊とデイリークエストの進み具合をチェック。"
+          }
+        }
+      }
+    },
+    "還沒有夥伴" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No partner yet"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "相棒はまだいません"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

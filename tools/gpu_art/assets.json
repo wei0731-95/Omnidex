@@ -1,0 +1,282 @@
+{
+  "styles": {
+    "scene": {
+      "suffix": "Midnight navy and indigo palette with warm gold accents, painterly digital illustration, atmospheric depth, soft bokeh, cozy and magical mood, keep the center of the image calmer and less detailed so UI can sit on top.",
+      "negative": "text, letters, words, watermark, logo, signature, frame, border, people, person, character, creature, animal, lowres, blurry, jpeg artifacts, deformed, oversaturated"
+    },
+    "avatar": {
+      "suffix": "Japanese anime style character illustration, head and shoulders portrait facing the viewer, centered with generous margin around the head, detailed expressive shaded eyes, glossy hair with highlights, soft cel shading with gentle gradients, thin clean outlines, natural anime proportions, plain flat light gray background, original character design.",
+      "negative": "text, letters, watermark, logo, signature, frame, border, busy background, scenery, multiple people, extra limbs, extra fingers, bad hands, lowres, blurry, jpeg artifacts, deformed face, realistic photo"
+    },
+    "object": {
+      "suffix": "Single object centered with generous empty margin, polished 2D game item art, soft cel shading, clean dark outlines, glossy highlights, plain flat light gray background, no shadow on the ground.",
+      "negative": "text, letters, watermark, logo, signature, frame, border, busy background, scenery, people, hands, multiple objects, lowres, blurry, jpeg artifacts, deformed"
+    },
+    "banner": {
+      "suffix": "Wide horizontal anime game skill cut-in background, dynamic diagonal composition sweeping from lower left to upper right, strong sense of speed, painterly digital illustration, rich glow, deep dark edges, empty space on the right side for a character, no characters.",
+      "negative": "text, letters, words, watermark, logo, signature, frame, border, people, person, character, creature, animal, face, lowres, blurry, jpeg artifacts, deformed"
+    },
+    "creature": {
+      "suffix": "Adorable chibi fantasy spirit creature with a big head and small rounded body, full body, centered with generous empty margin, front three-quarter view. Soft painterly cel shading with smooth gradients and fine material detail, thin dark-brown ink outlines, big round glossy eyes with detailed irises and white highlights, gentle blush, warm friendly mood, refined storybook fantasy card illustration. Isolated on a completely plain flat light gray background, no shadow on the ground, no glow behind the character.",
+      "negative": "flat vector, sticker, thick black outline, photorealistic, 3d render, scary, angry, claws, fangs, muscles, text, letters, numbers, watermark, signature, frame, scenery, floor, ground shadow, background gradient, multiple characters, human, deformed, extra limbs, blurry"
+    },
+    "mascot": {
+      "suffix": "Adorable chibi animal character, head and shoulders portrait facing the viewer, centered with generous margin around the head. Soft painterly cel shading with smooth gradients and fine material detail, thin dark-brown ink outlines, big round glossy eyes with detailed irises and white highlights, gentle blush, warm friendly mood, refined storybook fantasy card illustration. Isolated on a completely plain flat light gray background, no shadow on the ground, no glow behind the character.",
+      "negative": "flat vector, sticker, thick black outline, photorealistic, 3d render, scary, angry, claws, fangs, muscles, text, letters, numbers, watermark, signature, frame, scenery, floor, ground shadow, background gradient, multiple characters, human, deformed, extra limbs, blurry"
+    }
+  },
+  "assets": [
+    {
+      "name": "bg_brawl",
+      "kind": "scene",
+      "use": "背包內鬥的對戰背景（9:16）",
+      "prompt": "Vertical mobile game battle background, empty scene. High three-quarter camera angle looking down into a magical sparring arena built inside a giant open adventurer's backpack at night. A very large round woven-rope fighting ring made of golden canvas fills the middle of the picture, its floor spanning from one third down to two thirds down the image, seen in perspective as a wide ellipse touching both sides. Behind the ring at the top: stitched navy canvas walls, a huge brass zipper arching overhead like a gate, leather straps and buckles, warm golden lanterns, and a starry night sky with faint constellation lines seen through the open top. Rope railings around the ring, a small glowing red lamp on the lower left and a small glowing blue lamp on the upper right. The bottom third of the picture is plain dark navy canvas floor fading into shadow, with no objects."
+    },
+    {
+      "name": "npc_fish",
+      "kind": "avatar",
+      "use": "NPC 小魚（新手訓練家）頭像",
+      "prompt": "Original character for a cozy collectible adventure game: a cheerful rookie spirit trainer girl about 15 years old, short messy mint-teal hair with a small fish-shaped hair clip, big bright eyes, a few freckles, confident grin, wearing a mint-green hooded windbreaker with a tiny gold star badge and a backpack strap over one shoulder."
+    },
+    {
+      "name": "npc_zhe",
+      "kind": "avatar",
+      "use": "NPC 阿哲（廚房研究家）頭像",
+      "prompt": "Original character for a cozy collectible adventure game: a curious young kitchen researcher boy about 17 years old, neat dark-blue hair, round thin glasses, clever focused smile, wearing a sky-blue apron over a white shirt, a wooden spoon and a small notebook tucked in the apron pocket, a pencil behind his ear."
+    },
+    {
+      "name": "npc_qing",
+      "kind": "avatar",
+      "use": "NPC 子晴（夜行收藏家）頭像",
+      "prompt": "Original character for a cozy collectible adventure game: a calm mysterious night-time collector girl about 18 years old, long dark hair with soft violet highlights tied with a ribbon, gentle half-smile, wearing a lavender hooded cloak embroidered with tiny stars, holding a small glowing lantern near her face, a crescent-moon earring."
+    },
+    {
+      "name": "brawl_trophy",
+      "kind": "object",
+      "use": "背包盃冠軍獎盃（去背）",
+      "prompt": "Game reward icon: an ornate golden trophy cup shaped like a small adventurer's backpack with a zipper across the front, two curved golden handles, a glowing star gem in the center, one red ribbon and one blue ribbon tied on the handles, shiny polished gold metal."
+    },
+    {
+      "name": "cutin_fire",
+      "kind": "banner",
+      "use": "火屬性必殺演出的橫幅背景",
+      "prompt": "A roaring torrent of orange and crimson flames with flying embers, molten gold sparks and heat haze against charcoal night."
+    },
+    {
+      "name": "cutin_water",
+      "kind": "banner",
+      "use": "水屬性必殺演出的橫幅背景",
+      "prompt": "A huge curling wave of luminous sapphire water with spray droplets and swirling foam ribbons against a deep navy night."
+    },
+    {
+      "name": "cutin_thunder",
+      "kind": "banner",
+      "use": "雷屬性必殺演出的橫幅背景",
+      "prompt": "Jagged golden lightning bolts tearing through violet storm clouds, crackling electric arcs and bright sparks."
+    },
+    {
+      "name": "cutin_wind",
+      "kind": "banner",
+      "use": "風屬性必殺演出的橫幅背景",
+      "prompt": "Sweeping mint-green crescent wind blades and spiralling air currents carrying glowing leaves through a teal night sky."
+    },
+    {
+      "name": "cutin_light",
+      "kind": "banner",
+      "use": "光屬性必殺演出的橫幅背景",
+      "prompt": "Radiant golden god rays and prismatic lens flares bursting through drifting star dust, warm ivory and gold glow."
+    },
+    {
+      "name": "cutin_dark",
+      "kind": "banner",
+      "use": "暗屬性必殺演出的橫幅背景",
+      "prompt": "A swirling purple and black void vortex with smoky violet wisps, tiny distant stars being pulled into the center."
+    },
+    {
+      "name": "spirit_bottle",
+      "kind": "creature",
+      "use": "寶特瓶仔（塑膠・水・普通）",
+      "prompt": "A cheerful little spirit born from a recycled plastic water bottle: its round chubby body is a clear light-blue plastic bottle half filled with sparkling water, a white screw cap worn like a tiny hat, soft horizontal ridges on the body, a small green leaf-shaped label on its belly, little droplets of water splashing around it. Fresh transparent sky-blue palette."
+    },
+    {
+      "name": "spirit_towel",
+      "kind": "creature",
+      "use": "毛巾捲捲（布織・風・普通）",
+      "prompt": "A fluffy spirit born from a rolled bath towel: its body is a plump spiral roll of soft mint-green terry cloth with visible fluffy loops and a white striped hem, two loose towel corners flutter like floppy ears, floating slightly on small swirling breeze ribbons, sleepy happy face. Mint green and cream palette."
+    },
+    {
+      "name": "spirit_pot",
+      "kind": "creature",
+      "use": "不鏽鋼鍋靈（金屬・光・稀有）",
+      "prompt": "A sturdy veteran spirit born from a stainless steel cooking pot: round shiny brushed-steel pot body with two side handles as strong little arms, a domed glass-and-steel lid worn like a knight's helmet with a round knob on top, a few honorable scratches, bright golden light glinting off the metal, brave determined smile. Polished silver and warm gold palette."
+    },
+    {
+      "name": "spirit_mouse",
+      "kind": "creature",
+      "use": "點點鼠（電子・雷・普通）",
+      "prompt": "A playful spirit born from a computer mouse peripheral: its smooth oval body is a charcoal-gray and teal wireless computer mouse shell seen from the front, two click buttons form its forehead, a glowing teal scroll wheel sits between them like a little crest, a braided USB cable is its curly tail with a plug at the tip, tiny round gray ears, small cyan-white electric sparks around it, quick mischievous grin. Charcoal, teal and small yellow accents, no red cheeks."
+    },
+    {
+      "name": "spirit_bubbletea",
+      "kind": "creature",
+      "use": "珍奶啵啵（食物・暗・史詩）",
+      "prompt": "An epic dreamy spirit born from a cup of bubble milk tea at midnight: a rounded transparent cup body filled with creamy lavender-brown milk tea, glossy black tapioca pearls inside that look like tiny dark moons with star glints, a domed lid as its cap, a fat purple striped straw standing up like a horn, faint violet mist and small crescent moons floating around, half-closed dreamy eyes with a gentle smile. Lavender, milk-tea brown and midnight purple palette."
+    },
+    {
+      "name": "spirit_key",
+      "kind": "creature",
+      "use": "鑰匙騎士（金屬・雷・稀有）",
+      "prompt": "A gallant little knight spirit born from an antique brass key: its head is the ornate round bow of a big old key shaped like a helmet with a cute face inside the ring, its slim armored body is the key shaft, it holds a long key with zigzag teeth like a lance, a small keyring as a shield on its arm, a short navy cape, tiny golden lightning sparks. Antique brass, steel and navy palette."
+    },
+    {
+      "name": "spirit_telescope",
+      "kind": "creature",
+      "use": "星鏡學者（玻璃陶瓷・光・傳說）",
+      "prompt": "A legendary wise scholar spirit born from an antique brass telescope: its chubby body is a polished brass telescope tube with engraved star charts, its single large front lens glows with a small galaxy and forms a bright round belly, a cute face with round glasses above it, a small midnight-blue scholar's cape with gold trim and a tiny astronomer's hat, three little tripod legs, golden stars and constellation lines orbiting around it. Brass gold, midnight blue and ivory starlight palette."
+    },
+    {
+      "name": "spirit_pocketwatch",
+      "kind": "creature",
+      "use": "懷錶時守（金屬・雷・史詩）",
+      "prompt": "An epic composed guardian spirit born from an antique pocket watch: round golden pocket-watch body with an open engraved lid like a round shield behind its head, a pearl-white dial with two clock hands forming its moustache-like expression below calm confident eyes, visible bronze gears glowing with electric light at its sides, a long gold chain curling like a tail, small arcs of golden electricity. Antique gold, bronze and electric amber palette, no readable numbers."
+    },
+    {
+      "name": "spirit_tome",
+      "kind": "creature",
+      "use": "典藏書魔（紙木・暗・史詩）",
+      "prompt": "An epic mysterious spirit born from an ancient grimoire: its body is a thick floating dark-violet leather book standing upright with silver corner fittings and a clasp shaped like a crescent, glowing purple page edges, two curved page-made horns, ragged paper strips flowing like a cloak, soft violet smoke and tiny floating glyph-like sparks, glowing lilac eyes and a sly but friendly smile. Deep violet, silver and aged parchment palette, no readable text."
+    },
+    {
+      "name": "spirit_fire_1",
+      "kind": "creature",
+      "use": "沒有插圖的火屬性物靈 1",
+      "prompt": "A mysterious little spirit: a round fluffy ember spirit like a small glowing coal wrapped in soft flame fur, two flame tufts as ears, a tiny candle-flame tail, warm brave smile. Orange, coral and gold palette."
+    },
+    {
+      "name": "spirit_fire_2",
+      "kind": "creature",
+      "use": "沒有插圖的火屬性物靈 2",
+      "prompt": "A living Taiwanese paper sky-lantern spirit: its whole body IS a tall round paper lantern of translucent vermilion and cream paper stretched over thin bamboo ribs, a wooden rim on top and bottom, warm candle light glowing through the paper, a small golden tassel hanging below, a cute face painted on the paper front, tiny paper-ribbon arms, two little wooden sandals as feet. It is an object with a face, not an animal: no tail, no ears, no fur, no flame on the body. Vermilion, cream and gold palette."
+    },
+    {
+      "name": "spirit_water_1",
+      "kind": "creature",
+      "use": "沒有插圖的水屬性物靈 1",
+      "prompt": "A mysterious little spirit: a round jelly-like water droplet spirit with a translucent blue body, a small curled water crest on its head, two fin-like ears, tiny bubbles floating inside, calm smile. Sky blue and aqua palette."
+    },
+    {
+      "name": "spirit_water_2",
+      "kind": "creature",
+      "use": "沒有插圖的水屬性物靈 2",
+      "prompt": "A mysterious little spirit: a chubby rain-cloud spirit with a soft white-blue puffy body, a little droplet-shaped tail, two small puffs as ears, a few raindrops falling beside it, gentle smile. Pale blue, white and deep blue palette."
+    },
+    {
+      "name": "spirit_thunder_1",
+      "kind": "creature",
+      "use": "沒有插圖的雷屬性物靈 1",
+      "prompt": "A mysterious little spirit: a small storm-cloud hedgehog-like spirit with soft indigo fur and crystal-like amber lightning quills on its back, tiny amber horns, energetic grin. Indigo, amber and pale yellow palette."
+    },
+    {
+      "name": "spirit_thunder_2",
+      "kind": "creature",
+      "use": "沒有插圖的雷屬性物靈 2",
+      "prompt": "A mysterious little spirit: a round spirit like a warm glass light bulb with a glowing zigzag filament inside, brass screw base as its boots, two tiny antennae with sparks, excited smile. Amber glass, brass and pale yellow palette."
+    },
+    {
+      "name": "spirit_wind_1",
+      "kind": "creature",
+      "use": "沒有插圖的風屬性物靈 1",
+      "prompt": "A mysterious little spirit: a light fluffy dandelion-seed spirit with a round cream body, a big soft ring of white seed fluff around its head like a mane, a thin green leaf scarf, floating in a gentle breeze, carefree smile. Mint green, cream and white palette."
+    },
+    {
+      "name": "spirit_wind_2",
+      "kind": "creature",
+      "use": "沒有插圖的風屬性物靈 2",
+      "prompt": "A mysterious little spirit: a small spirit like a mint-green paper kite folded into a chubby bird-like body, two pointed paper ears, a long ribbon tail with small bows, joyful smile. Mint, teal and ivory palette."
+    },
+    {
+      "name": "spirit_light_1",
+      "kind": "creature",
+      "use": "沒有插圖的光屬性物靈 1",
+      "prompt": "A mysterious little spirit: a chubby star-shaped plush spirit with rounded points, softly glowing ivory-gold body, a tiny halo of light motes, sleepy sweet smile. Ivory, soft gold and peach palette."
+    },
+    {
+      "name": "spirit_light_2",
+      "kind": "creature",
+      "use": "沒有插圖的光屬性物靈 2",
+      "prompt": "A mysterious little spirit: a small spirit with a rounded translucent prism crystal body that refracts soft rainbow light, two crystal ears, a little golden collar, elegant gentle smile. Clear ivory, pale gold and soft rainbow palette."
+    },
+    {
+      "name": "spirit_dark_1",
+      "kind": "creature",
+      "use": "沒有插圖的暗屬性物靈 1",
+      "prompt": "A mysterious little spirit: a round velvety shadow spirit with soft midnight-purple fur, two small crescent-moon horns, a wispy smoke tail, large glowing lilac eyes, shy smile. Midnight purple, violet and silver palette."
+    },
+    {
+      "name": "spirit_dark_2",
+      "kind": "creature",
+      "use": "沒有插圖的暗屬性物靈 2",
+      "prompt": "A mysterious little spirit: a sleepy night spirit shaped like a plump dark-violet pillow wearing a long starry nightcap with a moon charm on the tip, tiny stars floating around, half-closed eyes and a cozy smile. Dark violet, lavender and pale gold palette."
+    },
+    {
+      "name": "trainer_1",
+      "kind": "mascot",
+      "use": "訓練家頭像 1（fox）",
+      "prompt": "An animal explorer mascot for a cozy adventure game: a clever red fox with a navy explorer scarf and a small brass compass pin."
+    },
+    {
+      "name": "trainer_2",
+      "kind": "mascot",
+      "use": "訓練家頭像 2（owl）",
+      "prompt": "An animal explorer mascot for a cozy adventure game: a wise round brown owl with a tiny astronomer's hat with gold stars."
+    },
+    {
+      "name": "trainer_3",
+      "kind": "mascot",
+      "use": "訓練家頭像 3（cat）",
+      "prompt": "An animal explorer mascot for a cozy adventure game: a curious cream-and-gray cat wearing a teal hooded cape."
+    },
+    {
+      "name": "trainer_4",
+      "kind": "mascot",
+      "use": "訓練家頭像 4（rabbit）",
+      "prompt": "An animal explorer mascot for a cozy adventure game: a gentle white rabbit with one floppy ear, wearing a lavender cape with a star clasp."
+    },
+    {
+      "name": "trainer_5",
+      "kind": "mascot",
+      "use": "訓練家頭像 5（bear）",
+      "prompt": "An animal explorer mascot for a cozy adventure game: a sturdy honey-brown bear cub wearing a green adventurer's vest and a leather satchel strap."
+    },
+    {
+      "name": "trainer_6",
+      "kind": "mascot",
+      "use": "訓練家頭像 6（otter）",
+      "prompt": "An animal explorer mascot for a cozy adventure game: a playful otter with aviator goggles on its forehead and an orange scarf."
+    },
+    {
+      "name": "trainer_7",
+      "kind": "mascot",
+      "use": "訓練家頭像 7（deer）",
+      "prompt": "An animal explorer mascot for a cozy adventure game: a calm young deer with small antlers decorated with tiny leaves, wearing a forest-green cloak."
+    },
+    {
+      "name": "trainer_8",
+      "kind": "mascot",
+      "use": "訓練家頭像 8（penguin）",
+      "prompt": "An animal explorer mascot for a cozy adventure game: a confident little penguin with a yellow knitted scarf and a small captain's hat."
+    },
+    {
+      "name": "bg_tower",
+      "kind": "scene",
+      "use": "挑戰塔畫面的背景（9:16）",
+      "prompt": "Vertical mobile game background, no characters, no text. A colossal ancient stone tower rising into a midnight starry sky above a sea of clouds, seen from below, many small arched windows glowing with warm gold light on every floor, violet magical flames in braziers along spiral balconies, faint constellation lines around its crown, tower placed in the center and fading softly into darkness at the bottom."
+    },
+    {
+      "name": "bg_tower_arena",
+      "kind": "scene",
+      "use": "挑戰塔內的對戰場地（9:16）",
+      "prompt": "Vertical mobile game battle background, empty scene, no characters, no text. High three-quarter camera angle looking down into a grand circular duel hall high inside an ancient stone tower at night. A large round polished dark-stone floor with a glowing violet and gold star emblem fills the middle of the picture, its floor spanning from one third down to two thirds down the image, seen in perspective as a wide ellipse touching both sides. Behind it at the top: tall arched windows open to a starry sky and clouds far below, carved pillars with violet flame braziers, long navy banners with gold trim. The bottom third of the picture is plain dark stone steps fading into shadow, with no objects."
+    }
+  ]
+}
