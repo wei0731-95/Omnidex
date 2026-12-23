@@ -242,6 +242,17 @@ enum ImageStore {
         return context.makeImage() ?? image
     }
 
+    /// 去背後的圖放進正方形，四周留一點空間
+    static func squared(_ image: CGImage) -> CGImage {
+        let side = Int(Double(max(image.width, image.height)) * 1.06)
+        guard let context = CGContext(
+            data: nil, width: side, height: side, bitsPerComponent: 8, bytesPerRow: 0,
+            space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        ) else { return image }
+        context.draw(image, in: CGRect(x: (side - image.width) / 2, y: (side - image.height) / 2, width: image.width, height: image.height))
+        return context.makeImage() ?? image
+    }
+
     /// 第一次用 Core Image 模糊要編譯濾鏡，很慢；開相機時先在背景做一次
     static func warmUp() {
         Task.detached(priority: .utility) {

@@ -36,6 +36,16 @@ struct AttributeEngineTests {
         ("computer_keyboard", .electronic),
         ("notebook", .paperWood),
         ("flower", .plant),
+        // 以前比對片段會猜錯的：tableware 有 table、clock 有 lock、strawberry 有 straw、stool 有 tool
+        ("tableware", .glassCeramic),
+        ("clock", .electronic),
+        ("strawberry", .food),
+        ("stool", .paperWood),
+        ("bagel", .food),
+        ("computer_mouse", .electronic),
+        ("drinking_glass", .glassCeramic),
+        ("straw_drinking", .plastic),
+        ("shoes", .fabric),
     ])
     func materialLookup(label: String, expected: Material) {
         #expect(AttributeEngine.material(for: label) == expected)
@@ -51,6 +61,28 @@ struct AttributeEngineTests {
             VisionLabel(identifier: "slipper", confidence: 0.7),
         ]
         #expect(AttributeEngine.bestLabel(from: labels) == "slipper")
+    }
+
+    /// 實際拍一個馬克杯，Vision 給的前三名
+    @Test func specificLabelBeatsBroadOne() {
+        let labels = [
+            VisionLabel(identifier: "tableware", confidence: 0.86),
+            VisionLabel(identifier: "mug", confidence: 0.80),
+            VisionLabel(identifier: "cup", confidence: 0.68),
+        ]
+        #expect(AttributeEngine.bestLabel(from: labels) == "mug")
+    }
+
+    @Test func broadLabelIsLastResort() {
+        let onlyBroad = [
+            VisionLabel(identifier: "footwear", confidence: 0.9),
+            VisionLabel(identifier: "clothing", confidence: 0.8),
+        ]
+        #expect(AttributeEngine.bestLabel(from: onlyBroad) == "footwear")
+        // 具體但信心太低的不能採用
+        let weak = onlyBroad + [VisionLabel(identifier: "guitar", confidence: 0.12)]
+        #expect(AttributeEngine.bestLabel(from: weak) == "footwear")
+        #expect(AttributeEngine.bestLabel(from: []) == nil)
     }
 
     @Test func sameSeedSameElement() {

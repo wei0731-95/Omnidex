@@ -10,6 +10,7 @@ struct MonsterCardView: View {
     @State private var angle: Double = 0
     @State private var tilt: CGSize = .zero
     @State private var borderRotation: Double = 0
+    @State private var poke = 0
     private let flipTip = FlipCardTip()
 
     private var isFlipped: Bool { angle >= 90 }
@@ -94,7 +95,7 @@ struct MonsterCardView: View {
                     .fill(LinearGradient(colors: [Color(hex: 0x1B2356), Color(hex: 0x111840)], startPoint: .top, endPoint: .bottom))
             )
             .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
-            .holoFoil(tilt: tilt, strength: monster.isShiny ? 0.9 : 0.5, isActive: monster.rarity >= .epic || monster.isShiny)
+            .holoFoil(tilt: tilt, strength: monster.isShiny ? 0.9 : 0.5, isActive: monster.rarity >= .epic || monster.isShiny, keepsCenterClear: true)
             .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
             .overlay(frameBorder)
             .cardShadow(cornerRadius: 26, color: monster.rarity.color.opacity(monster.rarity >= .rare ? 0.35 : 0.1), radius: 22, y: 10)
@@ -108,10 +109,18 @@ struct MonsterCardView: View {
                 header
                 ZStack {
                     ElementStage(element: monster.element, showsParticles: true)
-                    MonsterArtView(monster: monster, floating: true)
-                        .padding(.horizontal, 40)
-                        .padding(.vertical, 18)
-                        .offset(x: tilt.width * -6, y: tilt.height * -4)
+                    LivingArt(trigger: poke) {
+                        MonsterArtView(monster: monster)
+                    }
+                    .padding(.horizontal, 40)
+                    .padding(.vertical, 18)
+                    .offset(x: tilt.width * -14, y: tilt.height * -10)
+                    .contentShape(Rectangle())
+                    .onTapGesture {
+                        poke += 1
+                        Haptics.soft()
+                        SoundFX.shared.play(.tap)
+                    }
                 }
                 .frame(height: 236)
                 .clipped()
@@ -174,8 +183,8 @@ struct MonsterCardView: View {
                             .scaledToFill()
                             .frame(width: 230, height: 270)
                             .clipped()
-                            // Glur：底部漸進模糊，像拍立得的景深，也讓下方的手寫標籤更好讀
-                            .glur(radius: 7, offset: 0.62, interpolation: 0.38, direction: .down, noise: 0.06)
+                            // Glur：只在最底邊漸進模糊，讓照片柔柔地接到白邊；範圍再大就會糊到拍的東西
+                            .glur(radius: 4, offset: 0.9, interpolation: 0.1, direction: .down, noise: 0.06)
                             .clipShape(RoundedRectangle(cornerRadius: 6))
                             .padding(10)
                             .padding(.bottom, 26)
@@ -186,6 +195,9 @@ struct MonsterCardView: View {
                                     .foregroundStyle(Color(hex: 0x3A3550))
                                     .padding(.bottom, 6)
                             }
+                            // 先合成一張再轉，斜邊才不會有鋸齒
+                            .padding(1)
+                            .drawingGroup()
                             .rotationEffect(.degrees(-3))
                             .shadow(color: .black.opacity(0.5), radius: 12, y: 8)
                     }
@@ -333,7 +345,7 @@ struct StatBars: View {
                 }
             }
             .frame(height: 8)
-            Text(verbatim: "\(value)")
+            CountUp(value: value, delay: 0.15 + Double(index) * 0.06)
                 .font(AppFont.number(15, weight: .bold))
                 .foregroundStyle(Theme.textPrimary)
                 .frame(width: 34, alignment: .trailing)

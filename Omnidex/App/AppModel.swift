@@ -2,7 +2,19 @@ import SwiftUI
 import SwiftData
 import WidgetKit
 
-enum AppTab: Hashable { case dex, doctor, battle, profile }
+enum AppTab: Hashable {
+    case dex, doctor, battle, profile
+
+    /// 由左到右的順序（切換分頁時決定滑動方向）
+    var order: Int {
+        switch self {
+        case .dex: 0
+        case .doctor: 1
+        case .battle: 2
+        case .profile: 3
+        }
+    }
+}
 
 enum AppPhase: Equatable { case launching, onboarding, auth, main }
 
@@ -43,6 +55,13 @@ struct TrainerData: Codable, Equatable {
     /// 猜中勝負（含押中冠軍）的次數、辦完的淘汰賽場數
     var brawlCorrectPicks: Int = 0
     var brawlTournaments: Int = 0
+    /// 物靈 ID → 好感度點數
+    var bondPoints: [String: Int] = [:]
+    /// 今天的日期鍵、今天摸摸加了幾次好感
+    var bondDayKey: String?
+    var bondPetsToday: Int = 0
+    /// 最後一次打開任務寶箱的日期鍵
+    var questChestKey: String?
 
     struct DemoBackup: Codable, Equatable {
         var exp: Int
@@ -79,6 +98,10 @@ extension TrainerData {
         brawlRecords = try c.decodeIfPresent([String: BrawlRecord].self, forKey: .brawlRecords) ?? [:]
         brawlCorrectPicks = try c.decodeIfPresent(Int.self, forKey: .brawlCorrectPicks) ?? 0
         brawlTournaments = try c.decodeIfPresent(Int.self, forKey: .brawlTournaments) ?? 0
+        bondPoints = try c.decodeIfPresent([String: Int].self, forKey: .bondPoints) ?? [:]
+        bondDayKey = try c.decodeIfPresent(String.self, forKey: .bondDayKey)
+        bondPetsToday = try c.decodeIfPresent(Int.self, forKey: .bondPetsToday) ?? 0
+        questChestKey = try c.decodeIfPresent(String.self, forKey: .questChestKey)
     }
 }
 
@@ -494,7 +517,10 @@ final class AppModel {
 
         for other in absorbed.prefix(Progression.evolutionCost) {
             if trainer.partnerID == other.monsterID { updateTrainer { $0.partnerID = monster.monsterID } }
-            updateTrainer { $0.defenseIDs.removeAll { $0 == other.monsterID } }
+            updateTrainer {
+                $0.defenseIDs.removeAll { $0 == other.monsterID }
+                $0.bondPoints[other.monsterID] = nil
+            }
             let id = other.monsterID
             Task { await cloud.deleteMonster(id: id) }
             context.delete(other)
@@ -567,7 +593,11 @@ final class AppModel {
         }
         grantTrainerExp(trainerExp)
         let levelUps = grantExp(monsterExp, to: myMonsters)
-        if didWin { applyQuestEvent(.battleWon(vsFriend: opponentKind == .friend)) }
+        if didWin {
+            applyQuestEvent(.battleWon(vsFriend: opponentKind == .friend))
+            // 一起打贏的隊友也會變親近
+            for monster in myMonsters { addBond(Bond.victoryPoints, to: monster) }
+        }
         if engine.playerSuperEffective > 0 { applyQuestEvent(.superEffectiveHits(engine.playerSuperEffective)) }
         try? context.save()
 
@@ -682,6 +712,7 @@ final class AppModel {
         updateTrainer {
             $0.defenseIDs.removeAll { $0 == id }
             $0.brawlRecords[id] = nil
+            $0.bondPoints[id] = nil
         }
         context.delete(monster)
         try? context.save()

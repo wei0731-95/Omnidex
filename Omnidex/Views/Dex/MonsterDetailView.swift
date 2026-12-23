@@ -14,7 +14,7 @@ struct MonsterDetailView: View {
     @State private var partnerBounce = 0
     @State private var showShare = false
     @State private var candyFed = 0
-    @State private var candyLevelUp = 0
+    @State private var levelUp: LevelUpEvent?
 
     var body: some View {
         let isPartner = app.trainer.partnerID == monster.monsterID
@@ -25,8 +25,10 @@ struct MonsterDetailView: View {
                     .padding(.horizontal, 4)
 
                 ArtPickerPanel(monster: monster)
+                    .entrance(3)
 
                 growthPanel
+                    .entrance(4)
 
                 HStack(spacing: 12) {
                     Button {
@@ -49,13 +51,18 @@ struct MonsterDetailView: View {
                     }
                     .buttonStyle(GhostButtonStyle(height: 50))
                 }
+                .entrance(5)
 
                 evolutionPanel(partners: partners)
+                    .entrance(6)
             }
             .padding(.horizontal, 18)
             .padding(.bottom, 40)
         }
         .clearNavigationBackground()
+        // 從小卡放大進來時需要不透明的底，不然會看到後面的圖鑑
+        .background { DetailBackdrop(element: monster.element) }
+        .levelUpOverlay($levelUp)
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden()
         .toolbar {
@@ -116,7 +123,7 @@ struct MonsterDetailView: View {
                 Text("成長").font(AppFont.title(17)).foregroundStyle(Theme.textPrimary)
                 Spacer()
                 Text("戰力").font(AppFont.ui(13)).foregroundStyle(Theme.textSecondary)
-                Text(verbatim: "\(monster.power)")
+                CountUp(value: monster.power, delay: 0.25)
                     .font(AppFont.number(22))
                     .foregroundStyle(Theme.goldGradient)
             }
@@ -127,16 +134,26 @@ struct MonsterDetailView: View {
                 GeometryReader { proxy in
                     ZStack(alignment: .leading) {
                         Capsule().fill(Color.white.opacity(0.08))
-                        Capsule()
-                            .fill(LinearGradient(colors: [monster.element.color.opacity(0.7), monster.element.color], startPoint: .leading, endPoint: .trailing))
-                            .frame(width: max(8, proxy.size.width * fraction))
-                            .shadow(color: monster.element.color.opacity(0.6), radius: 6)
+                        GrowingProgress(value: fraction, delay: 0.3) { shown in
+                            Capsule()
+                                .fill(LinearGradient(colors: [monster.element.color.opacity(0.7), monster.element.color], startPoint: .leading, endPoint: .trailing))
+                                .frame(width: max(8, proxy.size.width * max(0, min(1, shown))))
+                                .shadow(color: monster.element.color.opacity(0.6), radius: 6)
+                        }
                     }
                 }
                 .frame(height: 10)
                 Text(verbatim: monster.level >= Progression.maxLevel ? "MAX" : "\(monster.exp)/\(need)")
                     .font(AppFont.number(12, weight: .semibold))
                     .foregroundStyle(Theme.textSecondary)
+            }
+            HStack(spacing: 10) {
+                Text("好感度").font(AppFont.ui(13)).foregroundStyle(Theme.textSecondary)
+                BondHearts(points: app.bondPoints(of: monster), size: 14)
+                Spacer(minLength: 0)
+                Text(Bond.title(level: app.bondLevel(of: monster)))
+                    .font(AppFont.title(13))
+                    .foregroundStyle(Color(hex: 0xFFB3DA))
             }
             candyRow
         }
@@ -161,11 +178,13 @@ struct MonsterDetailView: View {
             }
             Spacer(minLength: 0)
             Button {
-                let before = monster.level
+                let level = monster.level, power = monster.power
                 guard let gained = withAnimation(.spring(duration: 0.45), { app.useCandy(on: monster) }) else { return }
                 Haptics.impact(.light)
                 candyFed += 1
-                if gained > 0 && monster.level > before { candyLevelUp += 1 }
+                if gained > 0 {
+                    levelUp = LevelUpEvent(monster: monster, fromLevel: level, toLevel: monster.level, fromPower: power, toPower: monster.power)
+                }
             } label: {
                 Text(isMax ? "已滿級" : "餵一顆")
             }
@@ -174,9 +193,6 @@ struct MonsterDetailView: View {
             .changeEffect(.rise(origin: UnitPoint(x: 0.5, y: 0)) {
                 Text(verbatim: "+\(ExpCandy.exp)").font(AppFont.number(14)).foregroundStyle(Theme.goldLight)
             }, value: candyFed)
-            .changeEffect(.spray(origin: .center) {
-                Image(systemName: "arrow.up").font(.system(size: 14, weight: .bold)).foregroundStyle(Theme.success)
-            }, value: candyLevelUp)
         }
         .padding(10)
         .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Color.white.opacity(0.04)))
@@ -239,6 +255,50 @@ struct MonsterDetailView: View {
         }
         .padding(16)
         .glassCard(border: app.canEvolve(monster) ? [Theme.goldLight, Theme.gold.opacity(0.4), Theme.goldDeep.opacity(0.6)] : nil)
+    }
+}
+
+/// 詳細頁的背景：元素色的光從上面打下來，紋章在後面慢慢轉
+private struct DetailBackdrop: View {
+    let element: Element
+    @State private var spin = false
+
+    var body: some View {
+        ZStack {
+            LinearGradient(colors: [element.deepColor.mix(with: Theme.bgTop, by: 0.35), Theme.bgTop, Theme.bgBottom], startPoint: .top, endPoint: .bottom)
+            RadialGradient(colors: [element.color.opacity(0.3), .clear], center: UnitPoint(x: 0.5, y: 0.12), startRadius: 10, endRadius: 420)
+            MagicCircleOutline()
+                .stroke(element.color.opacity(0.14), lineWidth: 1.2)
+                .frame(width: 560, height: 560)
+                .rotationEffect(.degrees(spin ? 360 : 0))
+                .offset(y: -150)
+            if !Motion.isReduced { AmbientMotes().opacity(0.6) }
+        }
+        .ignoresSafeArea()
+        .allowsHitTesting(false)
+        .onAppear {
+            guard !Motion.isReduced else { return }
+            withAnimation(.linear(duration: 90).repeatForever(autoreverses: false)) { spin = true }
+        }
+    }
+}
+
+/// 兩圈圓、中間兩個交疊的三角形
+private struct MagicCircleOutline: Shape {
+    func path(in rect: CGRect) -> Path {
+        let c = CGPoint(x: rect.midX, y: rect.midY), r = min(rect.width, rect.height) / 2
+        var path = Path()
+        for scale in [1.0, 0.93, 0.5] {
+            path.addEllipse(in: CGRect(x: c.x - r * scale, y: c.y - r * scale, width: r * 2 * scale, height: r * 2 * scale))
+        }
+        for turn in 0..<2 {
+            for corner in 0...3 {
+                let a = Double(turn) * .pi / 3 + Double(corner) * .pi * 2 / 3 - .pi / 2
+                let p = CGPoint(x: c.x + cos(a) * r * 0.93, y: c.y + sin(a) * r * 0.93)
+                if corner == 0 { path.move(to: p) } else { path.addLine(to: p) }
+            }
+        }
+        return path
     }
 }
 

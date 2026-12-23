@@ -159,6 +159,8 @@ struct HoloFoil: ViewModifier {
     var tilt: CGSize
     var strength: Double
     var isActive: Bool
+    /// 大卡用：中間淡、邊緣亮，不蓋掉物靈的顏色和文字
+    var keepsCenterClear = false
     @State private var start = Date.now
 
     func body(content: Content) -> some View {
@@ -178,6 +180,22 @@ struct HoloFoil: ViewModifier {
                             ))
                     }
                 }
+                .mask {
+                    if keepsCenterClear {
+                        // 手指傾斜卡片時，整張卡才亮起來
+                        let lift = min(1, abs(tilt.width) + abs(tilt.height))
+                        Rectangle().fill(EllipticalGradient(
+                            stops: [
+                                .init(color: .black.opacity(0.22 + 0.5 * lift), location: 0),
+                                .init(color: .black.opacity(0.3 + 0.5 * lift), location: 0.62),
+                                .init(color: .black, location: 1),
+                            ],
+                            center: .center, startRadiusFraction: 0, endRadiusFraction: 0.72
+                        ))
+                    } else {
+                        Rectangle()
+                    }
+                }
                 .blendMode(.plusLighter)
                 .allowsHitTesting(false)
             }
@@ -186,7 +204,7 @@ struct HoloFoil: ViewModifier {
 }
 
 extension View {
-    func holoFoil(tilt: CGSize = .zero, strength: Double = 0.6, isActive: Bool = true) -> some View {
-        modifier(HoloFoil(tilt: tilt, strength: strength, isActive: isActive))
+    func holoFoil(tilt: CGSize = .zero, strength: Double = 0.6, isActive: Bool = true, keepsCenterClear: Bool = false) -> some View {
+        modifier(HoloFoil(tilt: tilt, strength: strength, isActive: isActive, keepsCenterClear: keepsCenterClear))
     }
 }

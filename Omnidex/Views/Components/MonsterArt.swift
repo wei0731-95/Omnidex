@@ -20,6 +20,7 @@ struct MonsterArtView: View {
                 Image(uiImage: image)
                     .resizable()
                     .scaledToFit()
+                    .modifier(SoftEdges(isOn: isOpaque(image)))
                     .shadow(color: element.color.opacity(isCutout ? 0.9 : 0.35), radius: isCutout ? 14 : 10)
                     .shadow(color: .black.opacity(0.35), radius: 6, y: 6)
             } else {
@@ -33,6 +34,30 @@ struct MonsterArtView: View {
         .onAppear {
             guard floating, !EffectsMode.shared.isReduced else { return }
             withAnimation(.easeInOut(duration: 2.2).repeatForever(autoreverses: true)) { bob = true }
+        }
+    }
+}
+
+private extension MonsterArtView {
+    /// 沒有透明的圖（原照片、去背失敗的插圖）直接放會是一塊生硬的方形
+    func isOpaque(_ image: UIImage) -> Bool {
+        image.cgImage.map { !ImageStore.hasAlpha($0) } ?? false
+    }
+}
+
+/// 把滿版圖的邊緣柔化，融進卡片的底色
+private struct SoftEdges: ViewModifier {
+    let isOn: Bool
+
+    func body(content: Content) -> some View {
+        if isOn {
+            content.mask {
+                RoundedRectangle(cornerRadius: 34, style: .continuous)
+                    .padding(9)
+                    .blur(radius: 8)
+            }
+        } else {
+            content
         }
     }
 }

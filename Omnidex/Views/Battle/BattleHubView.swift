@@ -42,9 +42,9 @@ struct BattleHubView: View {
                 ScreenHeader(eyebrow: "BATTLE", title: String(localized: "對戰")) {
                     VStack(alignment: .trailing, spacing: 2) {
                         HStack(alignment: .firstTextBaseline, spacing: 3) {
-                            Text(verbatim: "\(app.trainer.wins)").font(AppFont.number(26)).foregroundStyle(Theme.textPrimary)
+                            CountUp(value: app.trainer.wins).font(AppFont.number(26)).foregroundStyle(Theme.textPrimary)
                             Text("勝").font(AppFont.title(14)).foregroundStyle(Theme.textSecondary)
-                            Text(verbatim: "\(app.trainer.losses)").font(AppFont.number(26)).foregroundStyle(Theme.textSecondary)
+                            CountUp(value: app.trainer.losses).font(AppFont.number(26)).foregroundStyle(Theme.textSecondary)
                             Text("敗").font(AppFont.title(14)).foregroundStyle(Theme.textSecondary)
                         }
                         let total = app.trainer.wins + app.trainer.losses
@@ -57,13 +57,18 @@ struct BattleHubView: View {
                 }
 
                 teamCard
+                    .entrance(0)
 
                 towerCard
+                    .entrance(1)
 
                 brawlCard
+                    .entrance(2)
 
                 friendSection
+                    .entrance(3)
                 npcSection
+                    .entrance(4)
                 logSection
             }
             .padding(.horizontal, 20)
@@ -100,10 +105,9 @@ struct BattleHubView: View {
                 Spacer()
                 VStack(alignment: .trailing, spacing: 0) {
                     Text("總戰力").font(AppFont.ui(11)).foregroundStyle(Theme.textSecondary)
-                    Text(verbatim: "\(team.reduce(0) { $0 + $1.power })")
+                    CountUp(value: team.reduce(0) { $0 + $1.power }, delay: 0.2)
                         .font(AppFont.number(22))
                         .foregroundStyle(Theme.goldGradient)
-                        .contentTransition(.numericText())
                 }
                 Button("編輯") {
                     defenseTip.invalidate(reason: .actionPerformed)
@@ -117,11 +121,11 @@ struct BattleHubView: View {
             HStack(spacing: 10) {
                 ForEach(0..<3, id: \.self) { index in
                     if index < team.count {
-                        TeamSlot(monster: team[index])
+                        TeamSlot(monster: team[index], index: index)
                     } else {
                         RoundedRectangle(cornerRadius: 16, style: .continuous)
                             .strokeBorder(Theme.border, style: StrokeStyle(lineWidth: 1.2, dash: [5, 4]))
-                            .frame(height: 118)
+                            .frame(height: 136)
                             .overlay(Image(systemName: "plus").foregroundStyle(Theme.textTertiary))
                     }
                 }
@@ -140,40 +144,56 @@ struct BattleHubView: View {
 
     private var towerCard: some View {
         let next = app.nextTowerFloor
+        let progress = Double(app.trainer.towerBest) / Double(Tower.maxFloor)
         return Button {
             Haptics.tap()
             showTower = true
         } label: {
-            HStack(spacing: 14) {
-                MiniTower(progress: Double(app.trainer.towerBest) / Double(Tower.maxFloor))
-                    .frame(width: 54, height: 66)
-                VStack(alignment: .leading, spacing: 4) {
-                    HStack(spacing: 6) {
-                        Text("挑戰塔").font(AppFont.title(18)).foregroundStyle(Theme.textPrimary)
-                        if Tower.isBoss(next) && !app.isTowerComplete {
-                            Image(systemName: "crown.fill").font(.system(size: 12)).foregroundStyle(Element.dark.color)
-                        }
+            VStack(alignment: .leading, spacing: 5) {
+                HStack(spacing: 7) {
+                    Text("挑戰塔").font(AppFont.display(24)).foregroundStyle(.white)
+                    if Tower.isBoss(next) && !app.isTowerComplete {
+                        Image(systemName: "crown.fill").font(.system(size: 14)).foregroundStyle(Theme.goldLight)
                     }
-                    Group {
-                        if app.isTowerComplete {
-                            Text("已登頂！50 層全部通過")
-                        } else {
-                            Text("下一層：第 \(next) 層 · Lv \(Tower.level(for: next))")
-                        }
-                    }
-                    .font(AppFont.ui(13))
-                    .foregroundStyle(Theme.textSecondary)
-                    Text("每 5 層有守關者，通過可得經驗糖果")
-                        .font(AppFont.ui(11))
-                        .foregroundStyle(Theme.textTertiary)
                 }
+                Group {
+                    if app.isTowerComplete {
+                        Text("已登頂！50 層全部通過")
+                    } else {
+                        Text("下一層：第 \(next) 層 · Lv \(Tower.level(for: next))")
+                    }
+                }
+                .font(AppFont.title(14))
+                .foregroundStyle(Theme.goldLight)
+                Text("每 5 層有守關者，通過可得經驗糖果")
+                    .font(AppFont.ui(12))
+                    .foregroundStyle(.white.opacity(0.75))
+                    .frame(maxWidth: 190, alignment: .leading)
+                    .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
-                Image(systemName: "chevron.right")
-                    .font(.system(size: 14, weight: .bold))
-                    .foregroundStyle(Theme.textTertiary)
+                HStack(spacing: 10) {
+                    GrowingProgress(value: progress, delay: 0.35) { shown in
+                        Capsule().fill(.white.opacity(0.16))
+                            .overlay(alignment: .leading) {
+                                GeometryReader { proxy in
+                                    Capsule()
+                                        .fill(Theme.goldGradient)
+                                        .frame(width: max(8, proxy.size.width * max(0, min(1, shown))))
+                                        .shadow(color: Theme.gold.opacity(0.7), radius: 5)
+                                }
+                            }
+                    }
+                    .frame(width: 130, height: 8)
+                    Text(verbatim: "\(app.trainer.towerBest)/\(Tower.maxFloor)")
+                        .font(AppFont.number(12, weight: .bold))
+                        .foregroundStyle(.white.opacity(0.85))
+                }
             }
-            .padding(16)
-            .glassCard(border: [Element.dark.color.opacity(0.7), Theme.border.opacity(0.4), Element.dark.color.opacity(0.3)])
+            .padding(18)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .frame(height: 164)
+            .background { ArtBanner(image: "bg_tower", zoom: 0.92, focusY: 0.42, anchorX: 0.78, tint: Element.dark.color) }
+            .bannerFrame([Element.dark.color, Theme.border.opacity(0.5), Theme.gold.opacity(0.6)], glow: Element.dark.color)
         }
         .buttonStyle(PressableStyle(scale: 0.98))
     }
@@ -182,38 +202,62 @@ struct BattleHubView: View {
 
     private var brawlCard: some View {
         let enabled = monsters.count >= 2
+        // 擂台上站兩隻最強的，一紅一藍
+        let fighters = Array(monsters.sorted { $0.power > $1.power }.prefix(2))
         return Button {
             Haptics.tap()
             showBrawl = true
         } label: {
-            HStack(spacing: 14) {
-                ZStack {
-                    Circle().fill(BrawlCorner.red.opacity(0.25)).frame(width: 40, height: 40).offset(x: -9)
-                    Circle().fill(BrawlCorner.blue.opacity(0.25)).frame(width: 40, height: 40).offset(x: 9)
-                    Image(systemName: "backpack.fill")
-                        .font(.system(size: 24))
-                        .foregroundStyle(Theme.goldGradient)
-                }
-                .frame(width: 54, height: 54)
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("背包內鬥").font(AppFont.title(18)).foregroundStyle(Theme.textPrimary)
-                    Text(enabled ? String(localized: "讓自己的物靈互相切磋，猜中勝負拿糖果") : String(localized: "至少要有 2 隻物靈"))
-                        .font(AppFont.ui(13))
-                        .foregroundStyle(Theme.textSecondary)
-                        .lineLimit(2)
-                    if enabled {
-                        Text("單挑 · 淘汰賽 · 今天還有 \(app.brawlMatchesLeftToday) 場有經驗")
-                            .font(AppFont.ui(11))
-                            .foregroundStyle(Theme.textTertiary)
-                    }
-                }
+            VStack(alignment: .leading, spacing: 5) {
+                Text("背包內鬥").font(AppFont.display(24)).foregroundStyle(.white)
+                Text(enabled ? String(localized: "讓自己的物靈互相切磋，猜中勝負拿糖果") : String(localized: "至少要有 2 隻物靈"))
+                    .font(AppFont.ui(13))
+                    .foregroundStyle(.white.opacity(0.85))
+                    .frame(maxWidth: 160, alignment: .leading)
+                    .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
-                Image(systemName: "chevron.right")
-                    .font(.system(size: 14, weight: .bold))
-                    .foregroundStyle(Theme.textTertiary)
+                if enabled {
+                    Text("單挑 · 淘汰賽 · 今天還有 \(app.brawlMatchesLeftToday) 場有經驗")
+                        .font(AppFont.ui(11))
+                        .foregroundStyle(.white.opacity(0.7))
+                }
             }
-            .padding(16)
-            .glassCard(border: [BrawlCorner.red.opacity(0.7), Theme.border.opacity(0.4), BrawlCorner.blue.opacity(0.7)])
+            .padding(18)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .frame(height: 164)
+            .overlay(alignment: .bottomTrailing) {
+                if enabled {
+                    HStack(spacing: 2) {
+                        ForEach(Array(fighters.enumerated()), id: \.element.monsterID) { index, monster in
+                            LivingArt(trigger: 0, phase: Double(index) * 0.6) {
+                                MonsterArtView(monster: monster, size: .tile)
+                            }
+                            .frame(width: 74, height: 74)
+                            .background(alignment: .bottom) {
+                                Ellipse()
+                                    .fill((index == 0 ? BrawlCorner.red : BrawlCorner.blue).opacity(0.65))
+                                    .frame(width: 62, height: 14)
+                                    .blur(radius: 4)
+                                    .offset(y: 5)
+                            }
+                        }
+                    }
+                    .overlay {
+                        Text(verbatim: "VS")
+                            .font(.system(size: 15, weight: .black, design: .rounded))
+                            .italic()
+                            .foregroundStyle(Theme.goldGradient)
+                            .shadow(color: .black, radius: 3)
+                            .offset(y: -26)
+                    }
+                    .padding(.trailing, 14)
+                    .padding(.bottom, 34)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+                }
+            }
+            .background { ArtBanner(image: "bg_brawl", zoom: 0.72, focusY: 0.5, anchorX: 0.74, tint: BrawlCorner.red) }
+            .bannerFrame([BrawlCorner.red.opacity(0.9), Theme.border.opacity(0.4), BrawlCorner.blue.opacity(0.9)], glow: BrawlCorner.red)
         }
         .buttonStyle(PressableStyle(scale: 0.98))
         .disabled(!enabled)
@@ -320,15 +364,41 @@ struct BattleHubView: View {
 
 private struct TeamSlot: View {
     let monster: Monster
+    var index: Int
+    @State private var poke = 0
 
     var body: some View {
         VStack(spacing: 4) {
             ZStack {
                 ElementStage(element: monster.element, intensity: 0.7)
-                MonsterArtView(monster: monster).padding(10)
+                LivingArt(trigger: poke, phase: Double(index) * 0.45) {
+                    MonsterArtView(monster: monster)
+                }
+                .padding(.horizontal, 8)
+                .padding(.top, 10)
+                .padding(.bottom, 8)
             }
-            .frame(height: 78)
-            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .frame(height: 96)
+            .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .overlay {
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .strokeBorder(LinearGradient(colors: monster.rarity.gradientColors, startPoint: .top, endPoint: .bottom), lineWidth: 1.4)
+            }
+            .overlay(alignment: .topLeading) {
+                // 出場順序
+                Text(verbatim: "\(index + 1)")
+                    .font(AppFont.number(11))
+                    .foregroundStyle(Theme.ink)
+                    .frame(width: 20, height: 20)
+                    .background(Circle().fill(Theme.goldGradient))
+                    .padding(5)
+            }
+            .contentShape(Rectangle())
+            .onTapGesture {
+                poke += 1
+                Haptics.soft()
+                SoundFX.shared.play(.tap)
+            }
             Text(monster.name)
                 .font(AppFont.title(13))
                 .foregroundStyle(Theme.textPrimary)
@@ -395,6 +465,8 @@ struct OpponentRow: View {
         }
         .padding(12)
         .glassCard(cornerRadius: 20, border: isDoctor ? [Theme.goldLight, Theme.gold.opacity(0.3), Theme.goldDeep] : nil)
+        .shineSweep(isDoctor && enabled, cornerRadius: 20, period: 6, opacity: 0.22)
+        .scrollRise()
     }
 }
 
@@ -553,32 +625,5 @@ struct TeamEditorSheet: View {
         }
         .foregroundStyle(Theme.textPrimary)
         .onAppear { selected = app.defenseTeam.map(\.monsterID) }
-    }
-}
-
-/// 卡片上的小塔：通過的樓層亮起來
-private struct MiniTower: View {
-    var progress: Double
-
-    var body: some View {
-        GeometryReader { proxy in
-            let rows = 6
-            let gap: CGFloat = 3
-            let h = (proxy.size.height - 14 - gap * CGFloat(rows - 1)) / CGFloat(rows)
-            VStack(spacing: gap) {
-                Image(systemName: "star.fill")
-                    .font(.system(size: 10))
-                    .foregroundStyle(progress >= 1 ? AnyShapeStyle(Theme.goldGradient) : AnyShapeStyle(Theme.textTertiary))
-                    .frame(height: 11)
-                ForEach(0..<rows, id: \.self) { index in
-                    let lit = Double(rows - index) <= (progress * Double(rows)).rounded(.up) && progress > 0
-                    RoundedRectangle(cornerRadius: 3, style: .continuous)
-                        .fill(lit ? AnyShapeStyle(Theme.goldGradient) : AnyShapeStyle(Theme.surfaceRaised))
-                        .frame(width: proxy.size.width * (0.55 + 0.45 * Double(index) / Double(rows - 1)), height: h)
-                        .shadow(color: lit ? Theme.gold.opacity(0.4) : .clear, radius: 4)
-                }
-            }
-            .frame(maxWidth: .infinity)
-        }
     }
 }

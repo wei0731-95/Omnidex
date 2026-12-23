@@ -67,9 +67,14 @@ enum ArtGenerator {
     /// 生成並在背景執行緒編碼成可以存進資料庫的 Data
     static func generateData(label: String, element: Element, evolved stage: Int = 0) async -> Data? {
         guard let image = await generate(label: label, element: element, evolved: stage) else { return nil }
+        // 繪圖模型一定會畫背景，直接放上卡片就是一塊方形；去背後物靈才像站在卡片裡
+        let cutout = await VisionService.cutout(image)
         return await Task.detached(priority: .userInitiated) {
-            // 插圖是滿版的圖，存 JPEG：比 PNG 小好幾倍，讀取解碼也快
-            ImageStore.encode(ImageStore.scaled(image, maxPixel: 1024), allowAlpha: false, quality: 0.9)
+            if let cutout {
+                return ImageStore.encode(ImageStore.scaled(ImageStore.squared(cutout), maxPixel: 900), allowAlpha: true)
+            }
+            // 去背失敗就留滿版的圖，存 JPEG：比 PNG 小好幾倍（顯示時會把邊緣柔化）
+            return ImageStore.encode(ImageStore.scaled(image, maxPixel: 1024), allowAlpha: false, quality: 0.9)
         }.value
     }
 }

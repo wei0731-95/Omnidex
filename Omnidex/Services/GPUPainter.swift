@@ -302,18 +302,8 @@ enum GPUPainter {
         // 模擬器沒有 Vision 去背模型：背景是純色，用顏色去背
         let cut = if let vision = await VisionService.cutout(image) { vision } else { await Task.detached { PlainBackground.remove(from: image) }.value }
         return await Task.detached(priority: .userInitiated) {
-            ImageStore.encode(ImageStore.scaled(squared(cut ?? image), maxPixel: 900), allowAlpha: true)
+            ImageStore.encode(ImageStore.scaled(ImageStore.squared(cut ?? image), maxPixel: 900), allowAlpha: true)
         }.value
-    }
-
-    private static func squared(_ image: CGImage) -> CGImage {
-        let side = Int(Double(max(image.width, image.height)) * 1.06)
-        guard let context = CGContext(
-            data: nil, width: side, height: side, bitsPerComponent: 8, bytesPerRow: 0,
-            space: CGColorSpace(name: CGColorSpace.sRGB)!, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
-        ) else { return image }
-        context.draw(image, in: CGRect(x: (side - image.width) / 2, y: (side - image.height) / 2, width: image.width, height: image.height))
-        return context.makeImage() ?? image
     }
 
     // MARK: 傳輸

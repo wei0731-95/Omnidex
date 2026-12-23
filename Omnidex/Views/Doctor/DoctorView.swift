@@ -10,6 +10,7 @@ struct DoctorView: View {
     @Query private var monsters: [Monster]
     @State private var input = ""
     @FocusState private var isFocused: Bool
+    @State private var poke = 0
     private let askTip = AskDoctorTip()
 
     private var quests: [Quest] {
@@ -29,8 +30,10 @@ struct DoctorView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     hero
+                        .entrance(0)
                     questSection
                     chatSection
+                        .entrance(5)
                     Color.clear.frame(height: 1).id("bottom")
                 }
                 .padding(.horizontal, 20)
@@ -96,17 +99,25 @@ struct DoctorView: View {
 
             Group {
                 if let portrait = UIImage(named: "doctor_portrait") {
-                    Image(uiImage: portrait)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(height: 190)
-                        .shadow(color: .black.opacity(0.4), radius: 10, y: 6)
+                    // 博士會呼吸，點他會跳一下
+                    LivingArt(trigger: poke, reaction: .wiggle) {
+                        Image(uiImage: portrait)
+                            .resizable()
+                            .scaledToFit()
+                    }
+                    .frame(height: 190)
+                    .shadow(color: .black.opacity(0.4), radius: 10, y: 6)
                 } else {
                     DoctorAvatar(size: 112)
                         .padding(22)
                 }
             }
-            .allowsHitTesting(false)
+            .onTapGesture {
+                poke += 1
+                Haptics.soft()
+                SoundFX.shared.play(.tap)
+            }
+            .accessibilityHidden(true)
         }
         .frame(minHeight: 190)
         .background {
@@ -156,8 +167,13 @@ struct DoctorView: View {
                     .foregroundStyle(Theme.textSecondary)
                     .onAppear { app.refreshDailyQuests() }
             }
-            ForEach(quests) { quest in
+            ForEach(Array(quests.enumerated()), id: \.element.persistentModelID) { index, quest in
                 QuestCard(quest: quest) { app.claim(quest) }
+                    .entrance(index + 1)
+            }
+            if !quests.isEmpty {
+                QuestChestCard(claimed: quests.filter(\.isClaimed).count, total: quests.count)
+                    .entrance(4)
             }
         }
     }
@@ -221,7 +237,7 @@ struct DoctorView: View {
                 .onSubmit { send(input) }
                 .padding(.horizontal, 16)
                 .padding(.vertical, 12)
-                .background(Capsule().fill(Theme.surface.opacity(0.95)))
+                .background(Capsule().fill(Theme.surface))
                 .overlay(Capsule().strokeBorder(isFocused ? Theme.gold.opacity(0.6) : Theme.border, lineWidth: 1))
             Button {
                 send(input)
@@ -245,7 +261,8 @@ struct DoctorView: View {
         .background {
             LinearGradient(stops: [
                 .init(color: Theme.bgBottom.opacity(0), location: 0),
-                .init(color: Theme.bgBottom.opacity(0.97), location: 0.32),
+                // 很快就變成不透明，後面捲過的文字才不會透出來
+                .init(color: Theme.bgBottom, location: 0.1),
                 .init(color: Theme.bgBottom, location: 1)
             ], startPoint: .top, endPoint: .bottom)
                 .ignoresSafeArea()
@@ -279,11 +296,6 @@ struct QuestCard: View {
             ZStack {
                 Circle()
                     .fill(tint.opacity(0.16))
-                Circle()
-                    .trim(from: 0, to: fraction)
-                    .stroke(tint, style: StrokeStyle(lineWidth: 3, lineCap: .round))
-                    .rotationEffect(.degrees(-90))
-                    .padding(1.5)
                 Image(systemName: quest.isCompleted ? "checkmark" : spec.symbol)
                     .font(.system(size: 17, weight: .bold))
                     .foregroundStyle(quest.isCompleted ? Theme.success : tint)
@@ -291,12 +303,28 @@ struct QuestCard: View {
             .frame(width: 50, height: 50)
 
             VStack(alignment: .leading, spacing: 5) {
-                Text(spec.title)
-                    .font(AppFont.title(16))
-                    .foregroundStyle(quest.isClaimed ? Theme.textSecondary : Theme.textPrimary)
-                    .strikethrough(quest.isClaimed, color: Theme.textTertiary)
-                    .fixedSize(horizontal: false, vertical: true)
+                // 差一點點放不下時先縮小，避免最後一個字自己掉到第二行
+                ViewThatFits(in: .horizontal) {
+                    Text(spec.title).font(AppFont.title(16)).lineLimit(1)
+                    Text(spec.title).font(AppFont.title(14.5)).lineLimit(1)
+                    Text(spec.title).font(AppFont.title(16)).fixedSize(horizontal: false, vertical: true)
+                }
+                .foregroundStyle(quest.isClaimed ? Theme.textSecondary : Theme.textPrimary)
+                .strikethrough(quest.isClaimed, color: Theme.textTertiary)
                 HStack(spacing: 8) {
+                    GrowingProgress(value: fraction, delay: 0.3) { shown in
+                        Capsule().fill(Color.white.opacity(0.1))
+                            .overlay(alignment: .leading) {
+                                GeometryReader { proxy in
+                                    Capsule()
+                                        .fill(LinearGradient(colors: [tint.opacity(0.65), tint], startPoint: .leading, endPoint: .trailing))
+                                        .frame(width: proxy.size.width * max(0, min(1, shown)))
+                                        .shadow(color: tint.opacity(0.6), radius: 4)
+                                }
+                            }
+                    }
+                    .frame(maxWidth: 110)
+                    .frame(height: 7)
                     Text(verbatim: "\(quest.progress)/\(quest.target)")
                         .font(AppFont.number(12, weight: .bold))
                         .foregroundStyle(Theme.textSecondary)

@@ -38,6 +38,7 @@ extension AppModel {
         guard trainer.candies > 0, monster.level < Progression.maxLevel else { return nil }
         updateTrainer { $0.candies -= 1 }
         let gained = grantExp(ExpCandy.exp, to: [monster])[monster.monsterID] ?? 0
+        addBond(Bond.candyPoints, to: monster)
         if gained > 0 { SoundFX.shared.play(.levelUp) } else { SoundFX.shared.play(.heal) }
         if trainer.partnerID == monster.monsterID { updateWidget() }
         if defenseTeam.contains(where: { $0.monsterID == monster.monsterID }) { scheduleSync() }

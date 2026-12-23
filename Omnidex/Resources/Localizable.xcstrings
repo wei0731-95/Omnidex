@@ -1688,6 +1688,22 @@
         }
       }
     },
+    "下一場對戰，換我上場吧！" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Let me fight in the next battle!"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次のバトルはボクの出番だよ！"
+          }
+        }
+      }
+    },
     "下一層：第 %lld 層 · Lv %lld" : {
       "localizations" : {
         "en" : {
@@ -1800,6 +1816,22 @@
         }
       }
     },
+    "不管去哪裡，我都要跟你一起。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wherever you go, I’m going with you."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "どこへ行くときも、ずっと一緒だよ。"
+          }
+        }
+      }
+    },
     "不能加自己為好友" : {
       "localizations" : {
         "en" : {
@@ -1896,6 +1928,22 @@
         }
       }
     },
+    "今天也請多多指教！" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glad to be with you today!"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日もよろしくね！"
+          }
+        }
+      }
+    },
     "今天已拿 %lld 顆內鬥糖果" : {
       "localizations" : {
         "en" : {
@@ -1924,6 +1972,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "今日は受け取り済み。また明日！"
+          }
+        }
+      }
+    },
+    "今天已經打開了，明天再來" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opened today — come back tomorrow"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日はもう開けたよ。また明日"
+          }
+        }
+      }
+    },
+    "今天已經超級滿足了！" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I’m completely happy for today!"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日はもう大満足！"
           }
         }
       }
@@ -1992,6 +2072,22 @@
         }
       }
     },
+    "今天的任務都領完就能打開" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Claim all of today’s quests to open it"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日のクエストをすべて受け取ると開けられる"
+          }
+        }
+      }
+    },
     "今天的內鬥糖果已拿滿" : {
       "localizations" : {
         "en" : {
@@ -2024,6 +2120,22 @@
         }
       }
     },
+    "今天的摸摸好感已經滿了，明天再來" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Petting is maxed for today — come back tomorrow"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日のなでなでは上限だよ。また明日"
+          }
+        }
+      }
+    },
     "今天的獎勵還沒領" : {
       "localizations" : {
         "en" : {
@@ -2036,6 +2148,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "今日のごほうびが未受取"
+          }
+        }
+      }
+    },
+    "今天的陽光喝起來甜甜的。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today’s sunshine tastes sweet."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日のお日さまは甘い味がする。"
           }
         }
       }
@@ -2136,6 +2264,22 @@
         }
       }
     },
+    "任務寶箱" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quest Chest"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クエスト宝箱"
+          }
+        }
+      }
+    },
     "任務準備中……" : {
       "localizations" : {
         "en" : {
@@ -2180,6 +2324,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "アドレスが正しくない。家のパソコンの IP を入力してね（例：192.168.1.20）。"
+          }
+        }
+      }
+    },
+    "你來啦！我等你好久了。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You’re here! I’ve been waiting."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "来てくれた！ずっと待ってたよ。"
           }
         }
       }
@@ -2308,6 +2468,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "図鑑にはまだ「%@」属性がいません。"
+          }
+        }
+      }
+    },
+    "你的手好溫暖。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your hand is so warm."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手があったかいね。"
           }
         }
       }
@@ -2696,6 +2872,22 @@
         }
       }
     },
+    "全部完成了，快打開看看！" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All done — open it up!"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ぜんぶ達成！開けてみよう！"
+          }
+        }
+      }
+    },
     "全部快轉" : {
       "localizations" : {
         "en" : {
@@ -2836,6 +3028,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "もう1体撮る"
+          }
+        }
+      }
+    },
+    "再摸一下，再一下就好。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One more pat. Just one more."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "もう一回、あと一回だけ。"
           }
         }
       }
@@ -3112,6 +3320,22 @@
         }
       }
     },
+    "剛認識" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Just Met"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "はじめまして"
+          }
+        }
+      }
+    },
     "剩 %lld 次" : {
       "localizations" : {
         "en" : {
@@ -3304,6 +3528,22 @@
         }
       }
     },
+    "升級了" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Level up"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "レベルアップ"
+          }
+        }
+      }
+    },
     "午安，%@！身邊的東西都在等你喚醒喔。" : {
       "localizations" : {
         "en" : {
@@ -3460,6 +3700,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "カードの裏には元の姿、捕まえた日時・場所・天気が記録されています。"
+          }
+        }
+      }
+    },
+    "去看看牠" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pay a visit"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "会いに行く"
           }
         }
       }
@@ -3716,6 +3972,38 @@
         }
       }
     },
+    "和%@的關係變成「%@」了！" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You and %1$@ are now “%2$@”!"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@との関係が「%2$@」になった！"
+          }
+        }
+      }
+    },
+    "咦？你、你在幹嘛啦！" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eh? W-what are you doing!"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "えっ？な、なにするの！"
+          }
+        }
+      }
+    },
     "哈哈，好問題！我目前在離線模式，能幫你查「還缺哪些屬性」「最強的物靈」「今天的任務」「哪隻可以進化」，或解說「相剋怎麼算」。" : {
       "localizations" : {
         "en" : {
@@ -3924,6 +4212,22 @@
         }
       }
     },
+    "嗶嗶，電力百分之百，隨時可以出發！" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beep beep! Fully charged and ready to go!"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ピピッ、充電満タン。いつでも出発できるよ！"
+          }
+        }
+      }
+    },
     "嘗試太多次了，請稍後再試" : {
       "localizations" : {
         "en" : {
@@ -3936,6 +4240,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "試行回数が多すぎます。しばらくしてから再度お試しください"
+          }
+        }
+      }
+    },
+    "嘿嘿，好癢喔！" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hehe, that tickles!"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "えへへ、くすぐったい！"
           }
         }
       }
@@ -3968,6 +4288,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "熱い蒸気を噴き出す"
+          }
+        }
+      }
+    },
+    "嚼嚼嚼……還有嗎？" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Munch munch… got any more?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "もぐもぐ……もっとある？"
           }
         }
       }
@@ -4436,6 +4772,22 @@
         }
       }
     },
+    "夕陽好漂亮，陪我看一下嘛。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What a sunset. Watch it with me?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "夕日がきれい。一緒に見ようよ。"
+          }
+        }
+      }
+    },
     "多雲" : {
       "localizations" : {
         "en" : {
@@ -4448,6 +4800,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "くもり"
+          }
+        }
+      }
+    },
+    "夜深了，星星都出來陪我們了。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It’s late. The stars came out to join us."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "夜も更けて、星たちが会いに来てくれたね。"
           }
         }
       }
@@ -4576,6 +4944,86 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "フレンドコード"
+          }
+        }
+      }
+    },
+    "好感度" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bond"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "なつき度"
+          }
+        }
+      }
+    },
+    "好感度 %lld 級" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bond level %lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "なつき度 %lld"
+          }
+        }
+      }
+    },
+    "好感滿滿！明天再繼續吧。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bond topped up! Let’s continue tomorrow."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "なつき度いっぱい！続きはまた明日ね。"
+          }
+        }
+      }
+    },
+    "好朋友" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Good Friends"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "なかよし"
+          }
+        }
+      }
+    },
+    "好甜！力氣都湧上來了！" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So sweet! I can feel my strength rising!"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あまーい！力がわいてきた！"
           }
         }
       }
@@ -5611,6 +6059,22 @@
         }
       }
     },
+    "從相簿選照片" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a photo from your library"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アルバムから写真を選ぶ"
+          }
+        }
+      }
+    },
     "必殺" : {
       "localizations" : {
         "en" : {
@@ -5719,6 +6183,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "この試合を早送り"
+          }
+        }
+      }
+    },
+    "怎麼摔都不怕，我可是很耐用的！" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drop me all you like, I’m built to last!"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "落としても平気。とっても丈夫なんだから！"
           }
         }
       }
@@ -6059,6 +6539,22 @@
         }
       }
     },
+    "我身上有故事的味道，你聞聞看。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I smell like stories. Have a sniff."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ボクから物語の匂いがするよ。かいでみて。"
+          }
+        }
+      }
+    },
     "我還缺哪些屬性？" : {
       "localizations" : {
         "en" : {
@@ -6151,6 +6647,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "「効果抜群」を%lld回出す"
+          }
+        }
+      }
+    },
+    "打開" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開ける"
+          }
+        }
+      }
+    },
+    "打開任務寶箱" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quest Chest Opened"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クエスト宝箱を開けた"
           }
         }
       }
@@ -6461,6 +6989,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "撮影すると、切り抜いた写真を自分のパソコンに送り、同じ画風の物霊に描き直すよ。元のイラストも残るので、物霊の詳細ページでいつでも切り替えられる。"
+          }
+        }
+      }
+    },
+    "拍照" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take photo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "写真を撮る"
           }
         }
       }
@@ -7025,6 +7569,38 @@
         }
       }
     },
+    "摯友" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Best Friends"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "大親友"
+          }
+        }
+      }
+    },
+    "摸摸我，或給我一顆糖果好不好？" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could I have a pat, or maybe a candy?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "なでてくれる？それともキャンディくれる？"
+          }
+        }
+      }
+    },
     "撕下紙頁當飛刀" : {
       "localizations" : {
         "en" : {
@@ -7581,6 +8157,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "日付"
+          }
+        }
+      }
+    },
+    "早安！今天要去哪裡探險？" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Good morning! Where are we exploring today?"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "おはよう！今日はどこを冒険する？"
           }
         }
       }
@@ -8978,6 +9570,22 @@
         }
       }
     },
+    "熟悉" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Familiar"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "顔なじみ"
+          }
+        }
+      }
+    },
     "熱拿鐵噴射" : {
       "localizations" : {
         "en" : {
@@ -9166,6 +9774,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "報酬"
+          }
+        }
+      }
+    },
+    "獲得 %lld 顆經驗糖果" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You got %lld EXP Candy"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "経験値キャンディを %lld 個ゲット"
           }
         }
       }
@@ -9732,6 +10356,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "これが何なのか分からないな。角度を変えるか、もう少し近づいて撮ってみて！"
+          }
+        }
+      }
+    },
+    "看什麼看，我不能吃啦！" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What are you looking at? I’m not a snack!"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "そんなに見ても、食べられないよ！"
+          }
+        }
+      }
+    },
+    "看到你，今天就變成好日子了！" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seeing you makes it a good day!"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "会えたから、今日はいい日！"
           }
         }
       }
@@ -10344,6 +11000,22 @@
         }
       }
     },
+    "糖果吃完了……去簽到或爬塔找一些吧！" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We’re out of candy… Check in or climb the Tower for more!"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キャンディがなくなっちゃった……ログインかタワーで集めよう！"
+          }
+        }
+      }
+    },
     "系辦咖啡角" : {
       "localizations" : {
         "en" : {
@@ -10436,6 +11108,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "紙・木"
+          }
+        }
+      }
+    },
+    "累了就靠過來，我很軟的。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lean on me when you’re tired. I’m soft."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "疲れたら寄りかかって。ふかふかだよ。"
           }
         }
       }
@@ -11960,6 +12648,22 @@
         }
       }
     },
+    "輕一點喔，我是玻璃心……開玩笑的！" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gently, I’m fragile… just kidding!"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "やさしくしてね、ガラスのハートだから……なんてね！"
+          }
+        }
+      }
+    },
     "輸入好友碼，例如 OMNI-1234" : {
       "localizations" : {
         "en" : {
@@ -11972,6 +12676,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "フレンドコードを入力（例：OMNI-1234）"
+          }
+        }
+      }
+    },
+    "轉一圈" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spin"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "くるっと"
           }
         }
       }
@@ -12324,6 +13044,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "それはあなた自身のフレンドコードです！"
+          }
+        }
+      }
+    },
+    "這是我一天裡最喜歡的時候。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is my favorite part of the day."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一日のなかでこの時間がいちばん好き。"
+          }
+        }
+      }
+    },
+    "這是我吃過最好吃的糖果！" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is the best candy I’ve ever had!"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今まででいちばんおいしいキャンディ！"
           }
         }
       }
@@ -12808,6 +13560,22 @@
         }
       }
     },
+    "還沒有夥伴" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No partner yet"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "まだ相棒がいない"
+          }
+        }
+      }
+    },
     "還沒有好友。到「我的」分享你的好友碼吧！" : {
       "localizations" : {
         "en" : {
@@ -13172,6 +13940,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "鍋ぶたフラッシュ"
+          }
+        }
+      }
+    },
+    "鏘！你聽，我今天的聲音很清脆吧。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clang! Hear that? I’m ringing clear today."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カキン！ねえ、今日はいい音でしょ。"
           }
         }
       }
@@ -13604,6 +14388,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ノイキャン結界"
+          }
+        }
+      }
+    },
+    "陪牠玩一下" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play together"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一緒に遊ぶ"
           }
         }
       }
@@ -14142,6 +14942,22 @@
         }
       }
     },
+    "靈魂夥伴" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soulmates"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ソウルメイト"
+          }
+        }
+      }
+    },
     "鞋底連續拍打" : {
       "localizations" : {
         "en" : {
@@ -14372,6 +15188,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Feed one"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あげる"
+          }
+        }
+      }
+    },
+    "餵糖果" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feed Candy"
           }
         },
         "ja" : {
@@ -14718,6 +15550,22 @@
         }
       }
     },
+    "點兩下摸摸牠" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Double-tap to pet"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ダブルタップでなでる"
+          }
+        }
+      }
+    },
     "點燃滿頁重點" : {
       "localizations" : {
         "en" : {
@@ -14730,6 +15578,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "マーカーだらけのページに火をつける"
+          }
+        }
+      }
+    },
+    "點牠或來回摸摸，今天還能加 %lld 次好感" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap or stroke to pet · %lld left today"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "タップかなでなで・今日はあと %lld 回"
           }
         }
       }

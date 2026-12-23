@@ -18,6 +18,9 @@ struct DexView: View {
     @State private var query = ""
     @State private var isSearching = false
     @FocusState private var searchFocused: Bool
+    @State private var showPartner = false
+    /// 小卡放大成詳細頁、夥伴卡放大成夥伴時光
+    @Namespace private var zoom
     private let giftTip = GiftTip()
 
     enum DexSort: String, CaseIterable, Identifiable {
@@ -59,6 +62,14 @@ struct DexView: View {
             || (monster.placeName?.localizedStandardContains(text) ?? false)
     }
 
+    private static let partnerZoomID = "partner-hero"
+
+    /// 搜尋或篩選時收起來，讓結果往上靠
+    private var heroPartner: Monster? {
+        guard !isSearching, elementFilter == nil, materialFilter == nil, rarityFilter == nil else { return nil }
+        return monsters.first { $0.monsterID == app.trainer.partnerID } ?? monsters.max { $0.power < $1.power }
+    }
+
     private let columns = [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)]
 
     var body: some View {
@@ -70,10 +81,9 @@ struct DexView: View {
                 VStack(alignment: .leading, spacing: 18) {
                     ScreenHeader(eyebrow: "OMNIDEX", title: String(localized: "我的圖鑑")) {
                         VStack(alignment: .trailing, spacing: 0) {
-                            Text(verbatim: "\(monsters.count)")
+                            CountUp(value: monsters.count)
                                 .font(AppFont.number(34))
                                 .foregroundStyle(Theme.textPrimary)
-                                .contentTransition(.numericText())
                             Text("已收集")
                                 .font(AppFont.ui(14))
                                 .foregroundStyle(Theme.textSecondary)
@@ -85,7 +95,24 @@ struct DexView: View {
                         .tipImageStyle(Theme.gold)
                         .tint(Theme.gold)
 
+                    // 沒有在找東西時，最上面是今日夥伴
+                    if let partner = heroPartner {
+                        Button {
+                            Haptics.impact(.medium)
+                            showPartner = true
+                        } label: {
+                            PartnerHeroCard(partner: partner)
+                        }
+                        .buttonStyle(PressableStyle(scale: 0.97))
+                        .matchedTransitionSource(id: Self.partnerZoomID, in: zoom) { source in
+                            source.clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
+                        }
+                        .entrance(0)
+                        .transition(.scale(scale: 0.92, anchor: .top).combined(with: .opacity))
+                    }
+
                     filterBar
+                        .entrance(1)
 
                     if isSearching {
                         searchField
@@ -103,7 +130,7 @@ struct DexView: View {
                             .padding(.top, 40)
                     } else {
                         LazyVGrid(columns: columns, spacing: 14) {
-                            ForEach(list, id: \.persistentModelID) { monster in
+                            ForEach(Array(list.enumerated()), id: \.element.persistentModelID) { index, monster in
                                 Button {
                                     Haptics.tap()
                                     path.append(monster.monsterID)
@@ -115,10 +142,16 @@ struct DexView: View {
                                     )
                                 }
                                 .buttonStyle(PressableStyle())
+                                .matchedTransitionSource(id: monster.monsterID, in: zoom) { source in
+                                    source.clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                                }
                                 .contextMenu { menu(for: monster) } preview: {
                                     MonsterTile(monster: monster, canEvolve: false, isPartner: false)
                                         .frame(width: 220)
                                 }
+                                // 第一屏依序發牌，後面的捲到才出現，不用再等
+                                .entrance(index < 6 ? index + 2 : 0)
+                                .scrollRise()
                                 .transition(.movingParts.pop(Theme.gold))
                             }
                         }
@@ -135,7 +168,12 @@ struct DexView: View {
                 if let monster = monsters.first(where: { $0.monsterID == id }) {
                     MonsterDetailView(monster: monster)
                         .tabBarSafeArea()
+                        .navigationTransition(.zoom(sourceID: id, in: zoom))
                 }
+            }
+            .fullScreenCover(isPresented: $showPartner) {
+                PartnerView()
+                    .navigationTransition(.zoom(sourceID: Self.partnerZoomID, in: zoom))
             }
             .sheet(isPresented: $showFilters) {
                 DexFilterSheet(element: $elementFilter, material: $materialFilter, rarity: $rarityFilter, sort: $sort)
@@ -379,11 +417,15 @@ struct MonsterTile: View {
         .background(LinearGradient(colors: [Color(hex: 0x19214F), Color(hex: 0x121840)], startPoint: .top, endPoint: .bottom))
         .holoFoil(strength: 0.45, isActive: monster.isShiny)
         .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        // 史詩、傳說隔一陣子掃過一道光；週期依編號錯開，才不會同時閃
+        .shineSweep(monster.rarity >= .epic, cornerRadius: 20, period: 5 + Double(monster.dexNumber % 4) * 0.8, opacity: monster.rarity == .legendary ? 0.3 : 0.2)
         .overlay(
             RoundedRectangle(cornerRadius: 20, style: .continuous)
                 .strokeBorder(LinearGradient(colors: monster.rarity.gradientColors, startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: monster.rarity >= .epic ? 2 : 1.4)
         )
         .cardShadow(cornerRadius: 20, color: monster.rarity.color.opacity(monster.rarity == .legendary ? 0.45 : 0.15), radius: monster.rarity == .legendary ? 14 : 8, y: 5)
+        // 掃光和插圖比卡片寬，點擊與 VoiceOver 的範圍要跟著卡片
+        .contentShape([.interaction, .accessibility], RoundedRectangle(cornerRadius: 20, style: .continuous))
     }
 }
 

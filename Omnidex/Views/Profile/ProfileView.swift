@@ -21,9 +21,13 @@ struct ProfileView: View {
                 VStack(alignment: .leading, spacing: 20) {
                     ScreenHeader(eyebrow: "TRAINER", title: String(localized: "我的")) { EmptyView() }
                     trainerCard
+                        .entrance(0)
                     dailyRow
+                        .entrance(1)
                     statTiles
+                        .entrance(2)
                     progressSection
+                        .entrance(3)
                     chartsSection
                     mapCard
                     FriendsSection(path: $path)
@@ -60,13 +64,16 @@ struct ProfileView: View {
             HStack(spacing: 16) {
                 ZStack {
                     Circle()
-                        .trim(from: 0, to: progress)
-                        .stroke(Theme.goldGradient, style: StrokeStyle(lineWidth: 4, lineCap: .round))
-                        .rotationEffect(.degrees(-90))
+                        .stroke(Color.white.opacity(0.1), lineWidth: 5)
                         .frame(width: 86, height: 86)
-                    Circle()
-                        .stroke(Color.white.opacity(0.08), lineWidth: 4)
-                        .frame(width: 86, height: 86)
+                    GrowingProgress(value: progress, delay: 0.25) { shown in
+                        Circle()
+                            .trim(from: 0, to: max(0, min(1, shown)))
+                            .stroke(Theme.goldGradient, style: StrokeStyle(lineWidth: 5, lineCap: .round))
+                            .rotationEffect(.degrees(-90))
+                            .shadow(color: Theme.gold.opacity(0.6), radius: 5)
+                    }
+                    .frame(width: 86, height: 86)
                     InitialAvatar(text: app.trainer.name.isEmpty ? "?" : app.trainer.name, color: Theme.gold, size: 70, imageName: InitialAvatar.trainerImage(for: app.cloud.uid))
                 }
                 VStack(alignment: .leading, spacing: 6) {
@@ -98,6 +105,8 @@ struct ProfileView: View {
                             .font(.system(size: 22, weight: .heavy, design: .monospaced))
                             .foregroundStyle(Theme.goldGradient)
                             .tracking(2)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.6)
                     }
                     Spacer()
                     Button {
@@ -125,7 +134,17 @@ struct ProfileView: View {
             }
         }
         .padding(18)
+        .background(alignment: .topTrailing) {
+            // 右上角淡淡的魔法陣，讓名片不會太素
+            MagicCircle(color: Theme.gold.opacity(0.6), speed: 0.15)
+                .frame(width: 210, height: 210)
+                .offset(x: 56, y: -50)
+                .opacity(0.3)
+                .allowsHitTesting(false)
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
         .glassCard(border: [Theme.gold.opacity(0.6), Theme.border.opacity(0.4), Theme.gold.opacity(0.25)])
+        .shineSweep(cornerRadius: 24, period: 7, opacity: 0.16)
     }
 
     // MARK: 簽到與糖果
@@ -158,26 +177,29 @@ struct ProfileView: View {
                     Spacer(minLength: 0)
                 }
                 .padding(12)
-                .frame(maxWidth: .infinity)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .glassCard(cornerRadius: 18, border: status.canClaim ? [Theme.gold.opacity(0.8), Theme.border.opacity(0.4)] : nil)
+                .shineSweep(status.canClaim, cornerRadius: 18, period: 3.5, opacity: 0.3)
             }
             .buttonStyle(PressableStyle(scale: 0.97))
 
             HStack(spacing: 8) {
                 CandyIcon(size: 22)
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(verbatim: "\(app.trainer.candies)")
+                    CountUp(value: app.trainer.candies, delay: 0.1)
                         .font(AppFont.number(20))
                         .foregroundStyle(Theme.textPrimary)
-                        .contentTransition(.numericText())
                     Text("經驗糖果").font(AppFont.ui(11)).foregroundStyle(Theme.textSecondary)
                 }
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 12)
+            .frame(maxHeight: .infinity)
             .glassCard(cornerRadius: 18)
             .accessibilityElement(children: .combine)
         }
+        // 文字較長的語言會多一行，兩張卡仍然一樣高
+        .fixedSize(horizontal: false, vertical: true)
     }
 
     // MARK: 成就與收集格
@@ -260,8 +282,10 @@ struct ProfileView: View {
             HStack(spacing: 12) {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("屬性分布").font(AppFont.title(14)).foregroundStyle(Theme.textSecondary)
-                    ElementRadar(counts: Dictionary(grouping: monsters, by: \.element).mapValues(\.count))
-                        .frame(height: 150)
+                    GrowingProgress(value: 1, whenVisible: true) { shown in
+                        ElementRadar(counts: Dictionary(grouping: monsters, by: \.element).mapValues(\.count), growth: shown)
+                    }
+                    .frame(height: 150)
                 }
                 .padding(14)
                 .frame(maxWidth: .infinity)
@@ -269,14 +293,25 @@ struct ProfileView: View {
 
                 VStack(alignment: .leading, spacing: 8) {
                     Text("稀有度").font(AppFont.title(14)).foregroundStyle(Theme.textSecondary)
-                    RarityDonut(counts: Dictionary(grouping: monsters, by: \.rarity).mapValues(\.count))
-                        .frame(height: 150)
+                    GrowingProgress(value: 1, delay: 0.1, whenVisible: true) { shown in
+                        RarityDonut(counts: Dictionary(grouping: monsters, by: \.rarity).mapValues(\.count))
+                            // 像畫圓一樣順時針露出來
+                            .mask {
+                                Circle()
+                                    .trim(from: 0, to: max(0.001, min(1, shown)))
+                                    .stroke(style: StrokeStyle(lineWidth: 160))
+                                    .rotationEffect(.degrees(-90))
+                            }
+                    }
+                    .frame(height: 150)
                 }
                 .padding(14)
                 .frame(maxWidth: .infinity)
                 .glassCard(cornerRadius: 20)
             }
-            WeeklyCaptureChart(dates: monsters.filter { $0.receivedFrom == nil }.map(\.capturedAt))
+            GrowingProgress(value: 1, whenVisible: true) { shown in
+                WeeklyCaptureChart(dates: monsters.filter { $0.receivedFrom == nil }.map(\.capturedAt), growth: shown)
+            }
                 .padding(14)
                 .glassCard(cornerRadius: 20)
         }
@@ -349,10 +384,9 @@ private struct StatTile: View {
                 .foregroundStyle(tint)
                 .frame(width: 34, height: 34)
                 .background(Circle().fill(tint.opacity(0.15)))
-            Text(verbatim: "\(value)")
+            CountUp(value: value, delay: 0.2)
                 .font(AppFont.number(24))
                 .foregroundStyle(Theme.textPrimary)
-                .contentTransition(.numericText())
             Text(label).font(AppFont.ui(12)).foregroundStyle(Theme.textSecondary)
         }
         .frame(maxWidth: .infinity)
@@ -362,8 +396,15 @@ private struct StatTile: View {
 }
 
 /// 六屬性雷達圖
-struct ElementRadar: View {
+struct ElementRadar: View, Animatable {
     var counts: [Element: Int]
+    /// 0…1，從中心往外長
+    var growth: Double = 1
+
+    var animatableData: Double {
+        get { growth }
+        set { growth = newValue }
+    }
 
     var body: some View {
         Canvas { context, size in
@@ -395,7 +436,7 @@ struct ElementRadar: View {
             var shape = Path()
             for (i, element) in elements.enumerated() {
                 let value = CGFloat(counts[element] ?? 0) / CGFloat(maxValue)
-                let p = point(i, radius * max(0.06, value))
+                let p = point(i, radius * max(0.06, value) * growth)
                 if i == 0 { shape.move(to: p) } else { shape.addLine(to: p) }
             }
             shape.closeSubpath()
@@ -440,6 +481,8 @@ struct RarityDonut: View {
 /// 近 7 天捕捉數（Swift Charts）
 struct WeeklyCaptureChart: View {
     var dates: [Date]
+    /// 0…1，長條從底部長起來
+    var growth: Double = 1
 
     private struct Day: Identifiable {
         var date: Date
@@ -467,7 +510,7 @@ struct WeeklyCaptureChart: View {
             Chart(days) { day in
                 BarMark(
                     x: .value("日期", day.date, unit: .day),
-                    y: .value("捕捉", day.count),
+                    y: .value("捕捉", Double(day.count) * growth),
                     width: .ratio(0.55)
                 )
                 .cornerRadius(6)
@@ -478,6 +521,7 @@ struct WeeklyCaptureChart: View {
                     }
                 }
             }
+            .chartYScale(domain: 0...(Double(max(1, days.map(\.count).max() ?? 1)) * 1.2))
             .chartYAxis(.hidden)
             .chartXAxis {
                 AxisMarks(values: .stride(by: .day)) { _ in

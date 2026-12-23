@@ -226,6 +226,7 @@ private struct CameraStageView: View {
                     .overlay(Circle().strokeBorder(.white.opacity(0.25)))
             }
             .buttonStyle(PressableStyle(scale: 0.9))
+            .accessibilityLabel("從相簿選照片")
 
             Spacer()
 
@@ -236,6 +237,7 @@ private struct CameraStageView: View {
             }
             .buttonStyle(PressableStyle(scale: 0.9))
             .disabled(!camera.isAvailable || isCapturing)
+            .accessibilityLabel("拍照")
             .popoverTip(tip, arrowEdge: .bottom)
             .tipImageStyle(Theme.gold)
 

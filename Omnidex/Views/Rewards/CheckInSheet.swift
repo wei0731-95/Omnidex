@@ -9,6 +9,8 @@ struct CheckInSheet: View {
     @State private var confetti = 0
     @State private var claimed: CheckIn.Reward?
     @State private var stampDay: Int?
+    @State private var burst = 0
+    @State private var shake = 0
 
     var body: some View {
         let status = app.checkInStatus
@@ -28,6 +30,9 @@ struct CheckInSheet: View {
             }
             .padding(.top, 26)
 
+            RewardShowcase(reward: claimed ?? CheckIn.reward(day: status.todayInCycle), isClaimed: !status.canClaim, burst: burst)
+                .frame(minHeight: 84, maxHeight: 150)
+
             // 每列切成左右兩半，第 7 天剛好佔兩格寬
             VStack(spacing: 10) {
                 HStack(spacing: 10) {
@@ -44,24 +49,13 @@ struct CheckInSheet: View {
                 }
             }
 
-            if let claimed {
-                HStack(spacing: 14) {
-                    Text(verbatim: "+\(claimed.exp) EXP")
-                        .font(AppFont.number(20))
-                        .foregroundStyle(Theme.goldGradient)
-                    if claimed.candies > 0 {
-                        CandyCount(count: claimed.candies, size: 20)
-                    }
-                }
-                .transition(.movingParts.pop(Theme.gold))
-            }
-
             Spacer(minLength: 0)
 
             VStack(spacing: 10) {
                 if status.canClaim {
                     Button("領取今日獎勵") { claim() }
                         .buttonStyle(GoldButtonStyle())
+                        .shineSweep(cornerRadius: 27, period: 3, opacity: 0.45)
                 } else {
                     Button(claimed == nil ? "今天已簽到，明天再來！" : "太棒了！") { dismiss() }
                         .buttonStyle(GhostButtonStyle())
@@ -76,6 +70,17 @@ struct CheckInSheet: View {
         }
         .padding(.horizontal, 20)
         .padding(.bottom, 16)
+        // 印章蓋下去時整張紙震一下
+        .keyframeAnimator(initialValue: CGFloat.zero, trigger: shake) { content, y in
+            content.offset(y: y)
+        } keyframes: { _ in
+            KeyframeTrack {
+                CubicKeyframe(7, duration: 0.05)
+                CubicKeyframe(-5, duration: 0.07)
+                CubicKeyframe(3, duration: 0.07)
+                SpringKeyframe(0, duration: 0.2)
+            }
+        }
         .confettiCannon(trigger: $confetti, num: 60, colors: [Theme.gold, Theme.goldLight, Color(hex: 0xFF8FC8), .white], confettiSize: 9, rainHeight: 600, radius: 320)
     }
 
@@ -150,15 +155,13 @@ struct CheckInSheet: View {
             if isClaimed {
                 ZStack {
                     RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Color.black.opacity(0.45))
-                    Image(systemName: "checkmark.seal.fill")
-                        .font(.system(size: 30, weight: .bold))
-                        .foregroundStyle(Theme.goldGradient)
-                        .shadow(color: Theme.gold.opacity(0.6), radius: 6)
-                        .transition(.movingParts.pop(Theme.gold))
+                    StampMark(slams: stampDay == day)
                 }
                 .transition(.opacity)
             }
         }
+        .shineSweep(isToday || (isBig && !isClaimed), cornerRadius: 16, period: isBig ? 5 : 3.2, opacity: 0.32)
+        .entrance(day)
         // 先合併成一個朗讀元素再加特效：Pow 的粒子層比格子大很多，
         // 放在後面會讓 VoiceOver 的框框蓋住整個畫面
         .accessibilityElement(children: .combine)
@@ -174,6 +177,88 @@ struct CheckInSheet: View {
             claimed = reward
             stampDay = day
         }
-        confetti += 1
+        Task {
+            // 印章落到紙上的瞬間才震動、噴彩帶
+            try? await Task.sleep(for: .seconds(Motion.isReduced ? 0 : StampMark.fall))
+            Haptics.heavy()
+            if !Motion.isReduced { shake += 1 }
+            burst += 1
+            confetti += 1
+        }
+    }
+}
+
+/// 簽到印章：從上面重重蓋下來，最後微微歪一邊
+private struct StampMark: View {
+    static let fall = 0.2
+    /// 剛剛才簽的才有動畫，之前簽的直接顯示
+    var slams: Bool
+    @State private var landed = false
+
+    var body: some View {
+        Image(systemName: "checkmark.seal.fill")
+            .font(.system(size: 34, weight: .bold))
+            .foregroundStyle(Theme.goldGradient)
+            .shadow(color: Theme.gold.opacity(landed ? 0.6 : 0), radius: 6)
+            .scaleEffect(landed ? 1 : 3.2)
+            .rotationEffect(.degrees(landed ? -12 : 24))
+            .opacity(landed ? 1 : 0)
+            .onAppear {
+                guard slams, !Motion.isReduced else { landed = true; return }
+                withAnimation(.easeIn(duration: Self.fall)) { landed = true }
+            }
+    }
+}
+
+/// 今天的獎勵：光芒前面放大展示
+private struct RewardShowcase: View {
+    var reward: CheckIn.Reward
+    var isClaimed: Bool
+    var burst: Int
+    @State private var float = false
+
+    var body: some View {
+        ZStack {
+            LightRays(color: Theme.gold, count: 14)
+                .frame(width: 300, height: 300)
+                .mask(RadialGradient(colors: [.black, .clear], center: .center, startRadius: 10, endRadius: 140))
+                .opacity(isClaimed ? 0.35 : 0.75)
+            BurstParticles(color: Theme.gold, trigger: burst)
+                .frame(width: 320, height: 320)
+            VStack(spacing: 10) {
+                HStack(spacing: 22) {
+                    Image(systemName: "star.fill")
+                        .font(.system(size: 46, weight: .bold))
+                        .foregroundStyle(Theme.goldGradient)
+                        .shadow(color: Theme.gold.opacity(0.7), radius: 12)
+                        .rotationEffect(.degrees(float ? 8 : -8))
+                    if reward.candies > 0 {
+                        CandyIcon(size: 44)
+                            .rotationEffect(.degrees(float ? -10 : 6))
+                    }
+                }
+                .offset(y: float ? -5 : 5)
+                HStack(spacing: 14) {
+                    HStack(spacing: 3) {
+                        Text(verbatim: "+")
+                        CountUp(value: reward.exp, delay: 0.2)
+                        Text(verbatim: "EXP")
+                    }
+                    .font(AppFont.number(22))
+                    .foregroundStyle(Theme.goldGradient)
+                    if reward.candies > 0 {
+                        Text(verbatim: "×\(reward.candies)")
+                            .font(AppFont.number(22))
+                            .foregroundStyle(Color(hex: 0xFFB3DA))
+                    }
+                }
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .combine)
+        .onAppear {
+            guard !Motion.isReduced else { return }
+            withAnimation(.easeInOut(duration: 1.6).repeatForever(autoreverses: true)) { float = true }
+        }
     }
 }

@@ -6,6 +6,8 @@ import Pow
 struct MainView: View {
     @Environment(AppModel.self) private var app
     @State private var isKeyboardUp = false
+    /// 切換分頁時內容滑進來的方向（往右邊的分頁走是 1）
+    @State private var slide: CGFloat = 1
 
     var body: some View {
         @Bindable var app = app
@@ -31,6 +33,7 @@ struct MainView: View {
             .animation(.easeOut(duration: 0.2), value: isKeyboardUp)
             .ignoresSafeArea(.keyboard)
         }
+        .onChange(of: app.selectedTab) { old, new in slide = new.order > old.order ? 1 : -1 }
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in isKeyboardUp = true }
         .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in isKeyboardUp = false }
         .fullScreenCover(isPresented: $app.isCapturePresented) {
@@ -38,7 +41,7 @@ struct MainView: View {
         }
         .sheet(isPresented: $app.isCheckInPresented) {
             CheckInSheet()
-                .presentationDetents([.height(560)])
+                .presentationDetents([.height(650)])
                 .themedSheetBackground()
         }
         .task {
@@ -58,6 +61,7 @@ struct MainView: View {
             // 每個分頁固定為螢幕寬，任何一頁的內容都不能把整個畫面撐寬
             .containerRelativeFrame(.horizontal)
             .tabBarSafeArea()
+            .modifier(TabArrival(isSelected: app.selectedTab == tab, direction: slide))
             .background { StarfieldBackground() }
             .toolbar(.hidden, for: .tabBar)
             .tag(tab)
@@ -80,17 +84,18 @@ struct CustomTabBar: View {
 
     var body: some View {
         ZStack(alignment: .top) {
-            // 底板
-            VStack(spacing: 0) {
-                LinearGradient(colors: [.clear, Theme.gold.opacity(0.35), .clear], startPoint: .leading, endPoint: .trailing)
-                    .frame(height: 1)
-                Rectangle()
-                    .fill(.ultraThinMaterial)
-                    .overlay(LinearGradient(colors: [Theme.bgMid.opacity(0.78), Theme.bgTop.opacity(0.95)], startPoint: .top, endPoint: .bottom))
-            }
-            .frame(height: 84)
-            .ignoresSafeArea(edges: .bottom)
-            .offset(y: 8)
+            // 底板：上緣是弧線，中間往上隆起包住捕捉鈕
+            TabBarShape()
+                .fill(.ultraThinMaterial)
+                .overlay(TabBarShape().fill(LinearGradient(colors: [Theme.surface.opacity(0.86), Theme.bgTop.opacity(0.97)], startPoint: .top, endPoint: UnitPoint(x: 0.5, y: 0.7))))
+                .overlay(TabBarShape().stroke(LinearGradient(
+                    colors: [Theme.gold.opacity(0.1), Theme.gold.opacity(0.5), Theme.goldLight, Theme.gold.opacity(0.5), Theme.gold.opacity(0.1)],
+                    startPoint: .leading, endPoint: .trailing
+                ), lineWidth: 1.2))
+                .shadow(color: .black.opacity(0.45), radius: 16, y: -4)
+                .frame(height: 96)
+                .ignoresSafeArea(edges: .bottom)
+                .offset(y: -2)
 
             HStack(spacing: 0) {
                 tabButton(items[0])
@@ -100,6 +105,7 @@ struct CustomTabBar: View {
                 tabButton(items[3])
             }
             .padding(.horizontal, 8)
+            .offset(y: 10)
         }
         .frame(height: 70)
     }
@@ -117,12 +123,22 @@ struct CustomTabBar: View {
                         Capsule()
                             .fill(Theme.gold.opacity(0.16))
                             .frame(width: 52, height: 30)
+                            .overlay(alignment: .top) {
+                                // 選中的分頁上緣亮一小段，像燈打下來
+                                Capsule()
+                                    .fill(Theme.goldLight)
+                                    .frame(width: 22, height: 3)
+                                    .shadow(color: Theme.gold, radius: 6, y: 2)
+                                    .offset(y: -8)
+                            }
                             .matchedGeometryEffect(id: "tab-pill", in: namespace)
                     }
                     Image(systemName: isOn ? item.2 + ".fill" : item.2)
                         .font(.system(size: 20, weight: isOn ? .bold : .regular))
                         .foregroundStyle(isOn ? AnyShapeStyle(Theme.goldGradient) : AnyShapeStyle(Theme.textSecondary))
+                        .contentTransition(.symbolEffect(.replace.downUp))
                         .symbolEffect(.bounce, value: isOn)
+                        .offset(y: isOn ? -1 : 0)
                 }
                 .frame(height: 30)
                 Text(item.1)
@@ -130,7 +146,7 @@ struct CustomTabBar: View {
                     .foregroundStyle(isOn ? Theme.gold : Theme.textSecondary)
             }
             .frame(maxWidth: .infinity)
-            .padding(.top, 14)
+            .padding(.top, 15)
             .contentShape(Rectangle())
         }
         .buttonStyle(PressableStyle(scale: 0.9))
@@ -171,7 +187,7 @@ struct CustomTabBar: View {
                     .font(AppFont.title(11))
                     .foregroundStyle(Theme.textSecondary)
             }
-            .offset(y: -20)
+            .offset(y: -25)
             .frame(width: 84)
         }
         .buttonStyle(PressableStyle(scale: 0.9))
@@ -188,6 +204,37 @@ struct CustomTabBar: View {
             glow = false
             withAnimation(.easeInOut(duration: 1.6).repeatForever(autoreverses: true)) { glow = true }
         }
+    }
+}
+
+/// 分頁列底板：兩側圓角，中間隆起一個弧，剛好包住凸出的捕捉鈕
+private struct TabBarShape: Shape {
+    func path(in rect: CGRect) -> Path {
+        let shoulder: CGFloat = 10   // 兩側比隆起處低多少
+        let top = rect.minY + shoulder
+        let radius: CGFloat = 26
+        let halfWidth: CGFloat = 62
+        let rise: CGFloat = 30
+        var path = Path()
+        path.move(to: CGPoint(x: rect.minX, y: rect.maxY + 60))
+        path.addLine(to: CGPoint(x: rect.minX, y: top + radius))
+        path.addQuadCurve(to: CGPoint(x: rect.minX + radius, y: top), control: CGPoint(x: rect.minX, y: top))
+        path.addLine(to: CGPoint(x: rect.midX - halfWidth, y: top))
+        path.addCurve(
+            to: CGPoint(x: rect.midX, y: top - rise),
+            control1: CGPoint(x: rect.midX - halfWidth * 0.62, y: top),
+            control2: CGPoint(x: rect.midX - halfWidth * 0.6, y: top - rise)
+        )
+        path.addCurve(
+            to: CGPoint(x: rect.midX + halfWidth, y: top),
+            control1: CGPoint(x: rect.midX + halfWidth * 0.6, y: top - rise),
+            control2: CGPoint(x: rect.midX + halfWidth * 0.62, y: top)
+        )
+        path.addLine(to: CGPoint(x: rect.maxX - radius, y: top))
+        path.addQuadCurve(to: CGPoint(x: rect.maxX, y: top + radius), control: CGPoint(x: rect.maxX, y: top))
+        path.addLine(to: CGPoint(x: rect.maxX, y: rect.maxY + 60))
+        path.closeSubpath()
+        return path
     }
 }
 
