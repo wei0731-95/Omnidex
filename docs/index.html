@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>萬物圖鑑 Omnidex</title>
+<meta name="description" content="拍下身邊的東西，把住在裡面的物靈叫醒。一個把拖鞋變成怪獸的 iPhone App。">
+<meta property="og:title" content="萬物圖鑑 Omnidex">
+<meta property="og:description" content="拍下身邊的東西，把住在裡面的物靈叫醒。">
+<meta property="og:image" content="https://wei0731-95.github.io/Omnidex/cover.jpg">
+<meta name="theme-color" content="#7fdcb8">
+<link rel="icon" href="img/demo_slipper.webp">
+<style>
+/* 字型只留頁面用到的字；改文字後要重跑 tools/site_fonts.sh */
+@font-face{font-family:Round;src:url(fonts/round-h.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:Round;src:url(fonts/round-b.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Kai;src:url(fonts/kai.woff2) format("woff2");font-display:swap}
+:root{--ink:#14183a;--paper:#e8ecea;--wind:#7fdcb8;--thunder:#ffd23f;--dark:#a58bff;--water:#6cb4ff;--light:#ffe48f;--fire:#ff7a55;--boba:#ffb8a0;--gut:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font:700 clamp(16px,1.15vw,19px)/1.85 Round,"PingFang TC","Noto Sans TC",sans-serif;color:var(--ink);background:var(--paper);overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:2px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:4px solid var(--ink);outline-offset:4px;border-radius:6px}
+h1,h2,h3{font-weight:900;line-height:1.12;letter-spacing:-.02em}
+.kai{font-family:Kai,"LXGW WenKai TC",serif;font-weight:400}
+.dots{position:relative;isolation:isolate}
+.dots::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle,rgba(20,24,58,.16) 0 34%,transparent 36%) 0 0/20px 20px;-webkit-mask:linear-gradient(115deg,transparent 45%,#000);mask:linear-gradient(115deg,transparent 45%,#000)}
+
+/* 第一屏：點一下叫醒牠 */
+.wake{min-height:min(100svh,980px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:auto 1fr auto;column-gap:2vw;padding:28px var(--gut) 34px;transition:background .18s}
+.bar{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline}
+.bar span{font-weight:900;letter-spacing:.3em;font-size:15px}
+.title{align-self:center}
+.title h1{font-size:clamp(64px,10.4vw,186px);transform:rotate(-2deg);transform-origin:0 50%;white-space:nowrap}
+.title p{font-size:clamp(21px,2vw,34px);line-height:1.6;margin-top:.7em}
+.stage{position:relative;align-self:center;height:min(66svh,640px);display:block;width:100%}
+.stage img{position:absolute;inset:0;margin:auto;max-height:100%;max-width:88%}
+.stage .spirit{opacity:0}
+.hint{position:absolute;right:0;bottom:0;font-size:clamp(20px,1.7vw,30px);transform:rotate(-4deg);line-height:1.4;text-align:left}
+.hint svg{position:absolute;width:74px;right:76%;bottom:78%;overflow:visible}
+.hint path{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.name{position:absolute;left:0;bottom:-6px;text-align:left;opacity:0;pointer-events:none;max-width:78%}
+.name b{display:block;font-weight:900;font-size:clamp(40px,5vw,86px);line-height:1.05;letter-spacing:-.02em}
+.name span{font-size:clamp(16px,1.3vw,21px);line-height:1.5;display:inline-block;background:#fff;border:3px solid var(--ink);padding:4px 14px 7px;margin-top:10px}
+.name b{-webkit-text-stroke:12px var(--bg,#7fdcb8);paint-order:stroke fill}
+.awake .photo,.awake .hint{opacity:0}
+.awake .spirit,.awake .name{opacity:1}
+.shelf{grid-column:1/-1;display:flex;gap:clamp(6px,1vw,16px);flex-wrap:wrap;align-items:end}
+.shelf p{font-size:22px;margin-right:12px;align-self:center}
+.shelf button{position:relative;width:84px;height:84px;background:#fff;border:3px solid var(--ink);display:grid;place-items:center;transition:transform .12s}
+.shelf button:hover{transform:translateY(-5px) rotate(-2deg)}
+.shelf button[aria-pressed=true]{background:var(--ink)}
+.shelf img{position:absolute;inset:10%;width:80%;height:80%;object-fit:contain}
+@keyframes drop{0%{transform:translateY(-40px) scale(1.14) rotate(6deg);opacity:0}100%{transform:rotate(-3deg)}}
+@keyframes pop{0%{transform:scale(.55) rotate(-9deg)}45%{transform:scale(1.09) rotate(3deg)}100%{transform:none}}
+@keyframes stamp{0%{transform:scale(1.5) rotate(-5deg)}100%{transform:rotate(-2deg)}}
+.photo{transform:rotate(-3deg)}.name{transform:rotate(-2deg);transform-origin:0 100%}
+.fresh .photo{animation:drop .3s steps(5)}
+.awake .spirit{animation:pop .36s steps(8)}
+.awake .name{animation:stamp .2s steps(5)}
+
+.film{background:var(--ink);color:#fff;padding:clamp(48px,7vw,104px) var(--gut)}
+.film video{width:min(100%,1240px);margin:auto;aspect-ratio:16/9;background:#000}
+.film p{width:min(100%,1240px);margin:18px auto 0;font-size:16px;opacity:.75}
+
+/* 四個步驟：每段一個色塊 */
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(28px,6vw,110px);padding:clamp(56px,7vw,110px) var(--gut);overflow:hidden}
+.step>div{max-width:31em}
+.step:nth-of-type(odd)>.phone{order:-1}
+.step h2{font-size:clamp(46px,6.6vw,118px);transform:rotate(-2deg);transform-origin:0 50%;margin-bottom:.38em}
+.step .kai{font-size:1.32em;margin-top:1.1em;line-height:1.6}
+.phone{width:min(330px,74vw);border-radius:52px;background:#0b0d1c;padding:9px;box-shadow:0 0 0 4px var(--ink),13px 16px 0 rgba(20,24,58,.24);justify-self:center;transform:rotate(3deg)}
+.step:nth-of-type(odd) .phone{transform:rotate(-3deg)}
+.phone video{width:100%;border-radius:43px}
+
+/* 圖鑑 */
+.dex{background:var(--ink);color:#fff;padding:clamp(56px,7vw,110px) 0 0}
+.dex header{padding:0 var(--gut) clamp(28px,4vw,56px);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px}
+.dex h2{font-size:clamp(46px,6.6vw,118px)}
+.dex header p{max-width:24em}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);list-style:none;padding:0;color:var(--ink)}
+.grid button{position:relative;width:100%;aspect-ratio:1/1.12;background:var(--c);overflow:hidden;text-align:left;display:block}
+.grid img{position:absolute;left:50%;top:44%;width:74%;height:66%;object-fit:contain;transform:translate(-50%,-50%);transition:transform .16s steps(4)}
+.grid b{position:absolute;left:14px;bottom:10px;font-weight:900;font-size:clamp(15px,1.5vw,25px);line-height:1.2}
+.grid i{position:absolute;z-index:1;left:14px;top:10px;font-style:normal;font-size:13px}
+.grid .say{position:absolute;z-index:2;inset:0;background:var(--c);padding:clamp(12px,1.4vw,24px);font-size:clamp(15px,1.28vw,21px);line-height:1.6;opacity:0;display:block}
+.grid button:hover img{transform:translate(-50%,-54%) rotate(-4deg) scale(1.05)}
+.grid [aria-expanded=true] .say{opacity:1}
+.grid .you{background:#fff;aspect-ratio:1/1.12;display:grid;place-content:center;text-align:center;font-size:clamp(19px,1.9vw,30px);line-height:1.45}
+
+.spec{padding:clamp(56px,7vw,110px) var(--gut);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,90px)}
+.spec h2{font-size:clamp(38px,4.6vw,80px)}
+.spec h2+p{margin-top:1.2em}
+dl{border-top:4px solid var(--ink)}
+dl div{display:grid;grid-template-columns:8.5em 1fr;gap:1em;padding:.8em 0;border-bottom:2px solid rgba(20,24,58,.2)}
+dt{font-weight:900}
+.end{background:var(--thunder);padding:clamp(56px,7vw,110px) var(--gut) 40px;text-align:center}
+.end h2{font-size:clamp(56px,10vw,180px);transform:rotate(-2deg)}
+.go{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:900;font-size:clamp(18px,1.6vw,25px);padding:.75em 1.5em .85em;margin:1.8em 0 0;transition:transform .12s}
+.go:hover{transform:translate(-3px,-4px)}
+.lineup{display:flex;justify-content:center;align-items:end;margin:40px calc(var(--gut)*-1) 0}
+.lineup img{width:14%;margin:0 -.6%}
+.end small{display:block;text-align:left;font-size:14px;line-height:1.8;border-top:4px solid var(--ink);padding-top:18px}
+
+@media (max-width:860px){
+ .wake{grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto;min-height:0}
+ .title{padding-top:26px}.stage{height:min(52svh,430px);margin:18px 0 26px}
+ .title h1{font-size:21vw}
+ .shelf p{width:100%;margin:0}.shelf button{width:calc((100% - 30px)/6);height:auto;aspect-ratio:1}
+ .step{grid-template-columns:1fr;gap:36px}.step:nth-of-type(odd)>.phone{order:0}
+ .grid{grid-template-columns:repeat(3,1fr)}.grid .say{font-size:13px;line-height:1.5;padding:9px}.grid b{left:9px;bottom:7px}.grid i{left:9px;top:5px}.grid img{top:49%;height:58%}
+ .spec{grid-template-columns:1fr}dl div{grid-template-columns:6.5em 1fr}
+ .lineup img{width:20%}.lineup img:nth-child(n+6){display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<section class="wake dots" id="wake">
+  <div class="bar"><span>OMNIDEX</span><a href="https://github.com/wei0731-95/Omnidex">GitHub</a></div>
+  <div class="title"><h1>萬物圖鑑</h1><p>拍下身邊的東西，<br>把住在裡面的物靈叫醒。</p></div>
+  <button class="stage" id="stage" aria-describedby="hint">
+    <img class="photo" id="photo" src="img/p_slipper.webp" alt="一雙拖鞋">
+    <img class="spirit" id="spirit" src="img/demo_slipper.webp" alt="">
+    <span class="hint kai" id="hint">點一下拖鞋<svg viewBox="0 0 74 60" aria-hidden="true"><path d="M70 56C40 54 18 38 8 8M8 8 0 24M8 8l17 9"/></svg></span>
+    <span class="name" id="name" aria-live="polite"><b></b><span class="kai"></span></span>
+  </button>
+  <div class="shelf" id="shelf"><p class="kai">換一個試試</p></div>
+</section>
+
+<section class="film">
+  <video controls preload="none" playsinline poster="media/trailer.jpg" src="media/trailer.mp4"></video>
+  <p>51 秒預告片。有聲音，記得打開。</p>
+</section>
+
+<main>
+<section class="step dots" style="background:var(--fire)">
+  <div><h2>先拍下來</h2><p>馬克杯、剪刀、桌上那盆快枯掉的植物都可以。手機會認出它是什麼、把背景去掉，再想一個名字和一段個性。這些都在手機上算，不用等伺服器。</p><p class="kai">翻到卡片背面，還看得到你當初拍的那張照片。</p></div>
+  <div class="phone"><video muted loop playsinline preload="none" poster="media/capture.jpg" src="media/capture.mp4" aria-label="拍下馬克杯，鑑定後變成物靈「啜杯」的畫面"></video></div>
+</section>
+<section class="step dots" style="background:var(--thunder)">
+  <div><h2>帶出去打架</h2><p>六種屬性，八種材質。鍋子是金屬做的，所以怕打雷；玻璃容易碎，但打出會心的機會很高。能量集滿就放必殺，打不贏就換人。</p><p class="kai">材質是從照片認出來的，所以你家有什麼，隊伍就長什麼樣。</p></div>
+  <div class="phone"><video muted loop playsinline preload="none" poster="media/battle.jpg" src="media/battle.mp4" aria-label="迴音蝠對上不鏽鋼鍋靈，放出必殺技的畫面"></video></div>
+</section>
+<section class="step dots" style="background:var(--water)">
+  <div><h2>打完摸摸牠</h2><p>選一隻當夥伴，牠會住在首頁。摸牠會跳，餵糖果會升級，熟了以後講話的語氣也會變。</p><p class="kai">「再摸一下，再一下就好。」</p></div>
+  <div class="phone"><video muted loop playsinline preload="none" poster="media/partner.jpg" src="media/partner.mp4" aria-label="撫摸傘傘雨童、餵糖果，然後升級的畫面"></video></div>
+</section>
+<section class="step dots" style="background:var(--light)">
+  <div><h2>三隻變一隻</h2><p>同一種東西收到三隻，就能進化成更強的一隻。所以多拍幾個杯子不是浪費時間。</p></div>
+  <div class="phone"><video muted loop playsinline preload="none" poster="media/evolve.jpg" src="media/evolve.mp4" aria-label="三隻綠芽仔合成超・綠芽仔的畫面"></video></div>
+</section>
+</main>
+
+<section class="dex">
+  <header><h2>已經醒來的</h2><p>點一格，看博士寫的紀錄。你拍出來的會跟這些不一樣，名字每次都是現想的。</p></header>
+  <ul class="grid" id="grid"></ul>
+</section>
+
+<section class="spec">
+  <div><h2>裡面<br>裝了什麼</h2><p>這是大學 SwiftUI 課的期末專題，原始碼全部公開。想知道某個效果怎麼做的，直接翻程式最快。</p></div>
+  <dl>
+    <div><dt>認東西、去背</dt><dd>Vision</dd></div>
+    <div><dt>取名、聊天</dt><dd>Apple Foundation Models，在手機上執行</dd></div>
+    <div><dt>畫插圖</dt><dd>Image Playground，或是接自己家裡的顯卡（ComfyUI）</dd></div>
+    <div><dt>戰鬥特效</dt><dd>Metal 著色器、Vortex 粒子、Core Haptics；音效是程式合成的，沒有音檔</dd></div>
+    <div><dt>存檔、連線</dt><dd>SwiftData、Firebase</dd></div>
+    <div><dt>語言</dt><dd>繁體中文、English、日本語</dd></div>
+    <div><dt>需要</dt><dd>iOS 26。取名和插圖要有支援 Apple Intelligence 的 iPhone，沒有的話會改用內建的文字和圖</dd></div>
+  </dl>
+</section>
+
+<section class="end">
+  <h2>你家有幾隻？</h2>
+  <a class="go" href="https://github.com/wei0731-95/Omnidex">到 GitHub 拿原始碼</a>
+  <div class="lineup" aria-hidden="true"><img src="img/demo_scissors.webp" alt=""><img src="img/demo_luroufan.webp" alt=""><img src="img/demo_umbrella.webp" alt=""><img src="img/demo_headphones.webp" alt=""><img src="img/spirit_key.webp" alt=""><img src="img/demo_sprout.webp" alt=""><img src="img/demo_mug.webp" alt=""></div>
+  <small>畫面錄自 iOS 模擬器；拍照那段用一張馬克杯照片代替相機畫面。實物照片來自 WordPress Photo Directory（CC0）。預告片音樂 Determined Pursuit，Emma_MA（CC0，OpenGameArt）。內建物靈的插圖以 Gemini 和 Z-Image 生成，「啜杯」由 Image Playground 生成。字型：源泉圓體、霞鶩文楷（OFL）。</small>
+</section>
+
+<script>
+const C={wind:"#7fdcb8",thunder:"#ffd23f",dark:"#a58bff",water:"#6cb4ff",light:"#ffe48f",fire:"#ff7a55"};
+const wake=[["slipper","demo_slipper","拖鞋","啪嗒鞋靈","被踩過三千次，還沒放棄",C.wind],["headphones","demo_headphones","耳機","迴音蝠","聽得見三條街外的鬧鐘",C.thunder],["scissors","demo_scissors","剪刀","雙刃剪剪","只剪惡夢的線",C.dark],["boba","spirit_bubbletea","珍奶","珍奶啵啵","深夜才出沒","#ffb8a0"],["plant","demo_sprout","盆栽","綠芽仔","白天曬太陽，晚上會發光",C.light],["mug","demo_mug","馬克杯","瓷瓷咖","摔過一次，留下金色裂痕",C.fire]];
+const $=id=>document.getElementById(id),W=$("wake"),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let cur=0,up=false;
+function show(i,awake){const[p,s,o,n,t,c]=wake[i];cur=i;up=awake;
+  $("photo").src=`img/p_${p}.webp`;$("photo").alt=o;$("spirit").src=`img/${s}.webp`;$("spirit").alt=awake?n:"";
+  $("hint").firstChild.textContent=`點一下${o}`;$("name").firstChild.textContent=awake?n:"";$("name").lastChild.textContent=awake?t:"";
+  $("name").style.setProperty("--bg",c);W.style.background=awake?c:"";
+  $("stage").setAttribute("aria-label",awake?`${n}。再點一下變回${o}`:`叫醒${o}`);
+  W.classList.remove("awake","fresh");void W.offsetWidth;W.classList.add(awake?"awake":"fresh");
+  document.querySelectorAll("#shelf button").forEach((b,k)=>b.setAttribute("aria-pressed",k===i));
+}
+wake.forEach(([p,s,o],i)=>{const b=document.createElement("button");b.innerHTML=`<img src="img/p_${p}.webp" alt="${o}">`;b.onclick=()=>show(i,false);$("shelf").append(b);new Image().src=`img/${s}.webp`});
+$("stage").onclick=()=>show(cur,!up);show(0,false);W.classList.remove("fresh");
+
+const dex=[["demo_slipper","啪嗒鞋靈","布織・風","wind","被踩過三千次仍不放棄的室內鞋。深夜會自己走到門口，守護主人回家的路。"],["demo_headphones","迴音蝠","電子・雷","thunder","聽得見三條街外的鬧鐘，總在主人睡著後偷偷把音量調小。"],["demo_mug","瓷瓷咖","玻璃陶瓷・火","fire","每天早上被裝滿熱咖啡，於是學會了噴火。摔過一次留下金色裂痕。"],["demo_scissors","雙刃剪剪","金屬・暗","dark","總在抽屜深處等待。只在月光下開合雙刃，據說能剪斷惡夢的線。"],["demo_luroufan","滷滷飯糰獸","食物・水","water","身上永遠冒著熱氣，誰靠近都會肚子餓。"],["demo_sprout","綠芽仔","植物・光","light","白天努力曬太陽，把光收集在葉子裡。睡覺時會發出微微的金光。"],
+["demo_umbrella","傘傘雨童","塑膠・水","water","被遺忘在捷運上三次，都自己找到路回家。"],["demo_notebook","燼頁書靈","紙木・火","fire","寫滿期末筆記的筆記本，熬夜的熱情化成紙頁邊緣的火光。"],["spirit_pot","不鏽鋼鍋靈","金屬・光","light","在廚房服役二十年的老鍋，身經百戰、刀槍不入，唯一害怕的是打雷。"],["spirit_mouse","點點鼠","電子・雷","thunder","連點速度快到冒火花，最喜歡在對手眼前畫圈圈。"],["spirit_bubbletea","珍奶啵啵","食物・暗","dark","杯中的黑珍珠像一顆顆小月亮，會把人吸進甜甜的夢裡。"],["spirit_towel","毛巾捲捲","布織・風","wind","曬過一百個大太陽的毛巾，蓬鬆到可以乘風飛行。"],
+["spirit_bottle","寶特瓶仔","塑膠・水","water","被好好回收過兩次，對世界充滿感激。"],["spirit_tome","典藏書魔","紙木・暗","dark","博士書房最深處的古書。翻開它的人會聽見遠古的低語。"],["spirit_key","鑰匙騎士","金屬・雷","thunder","掛在包包上的鑰匙。自稱能打開任何一扇門。"],["spirit_telescope","星鏡學者","玻璃陶瓷・光","light","萬物博士的老夥伴，看過上萬顆星星。"],["spirit_pocketwatch","懷錶時守","金屬・雷","thunder","博士隨身的懷錶，滴答聲能讓對手的時間慢半拍。"]];
+dex.forEach(([img,n,t,e,d])=>{const li=document.createElement("li");li.innerHTML=`<button style="--c:${C[e]}" aria-expanded="false"><i>${t}</i><img loading="lazy" src="img/${img}.webp" alt=""><b>${n}</b><span class="say kai">${d}</span></button>`;
+  const b=li.firstChild;b.onclick=()=>{const o=b.getAttribute("aria-expanded")==="true";document.querySelectorAll("#grid [aria-expanded=true]").forEach(x=>x.setAttribute("aria-expanded","false"));b.setAttribute("aria-expanded",!o)};$("grid").append(li)});
+$("grid").insertAdjacentHTML("beforeend",'<li class="you kai">下一格<br>是你桌上的<br>那個東西</li>');
+
+// 示範影片捲到才播，省電也省流量；開了「減少動態效果」就改成手動播放
+const vs=document.querySelectorAll(".phone video");
+if(still)vs.forEach(v=>v.controls=true);
+else{const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.35});vs.forEach(v=>io.observe(v))}
+</script>
+</body>
+</html>
