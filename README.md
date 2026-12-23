@@ -4,7 +4,7 @@
 
 [![預告片](docs/media/trailer.jpg)](docs/media/trailer.mp4)
 
-[看 51 秒預告片](docs/media/trailer.mp4)　[看 59 秒操作影片](宣傳素材/萬物圖鑑-操作影片-直式.mp4)
+[看 51 秒預告片](https://youtu.be/4eGuWDHa_4c)　[看 3 分鐘操作影片，照 7 項功能示範](https://youtu.be/Xoa9lHrJVIU)　[讀開發過程的文章](https://medium.com/p/50a8c0cabee1)
 
 | 拍下來 | 帶去打架 | 打完摸摸牠 | 三隻變一隻 |
 |---|---|---|---|
@@ -93,7 +93,7 @@ tools              生圖與匯入素材的腳本
 ## 授權
 
 - 字型：源泉圓體、霞鶩文楷、jf 粉圓（SIL Open Font License 1.1）。
-- 預告片音樂：Determined Pursuit，Emma_MA（CC0，[OpenGameArt](https://opengameart.org)）。音效是 App 自己合成的。
+- 預告片音樂：Determined Pursuit，Emma_MA；操作影片音樂：Adventurer's Path，Vitalezzz（都是 CC0，[OpenGameArt](https://opengameart.org)）。音效是 App 自己合成的。
 - 宣傳素材裡的實物照片：[WordPress Photo Directory](https://wordpress.org/photos/)（CC0）。
 - 物靈插圖：內建的以 Gemini 和 Z-Image 生成；示範影片裡的「啜杯」由 Image Playground 生成。
 
